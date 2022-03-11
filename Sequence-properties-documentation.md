@@ -1,4 +1,4 @@
-## SpriteSequenceProperties
+## SpriteSequence
 
 
 | Property | Default Value | Type | Description |
@@ -34,7 +34,7 @@
 | UseTilesetExtension | False | Boolean | stuffs |
 
 
-## ClassicSpriteSequenceProperties
+## ClassicSpriteSequence
 
 
 | Property | Default Value | Type | Description |
