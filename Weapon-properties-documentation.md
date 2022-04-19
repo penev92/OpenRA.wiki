@@ -1,6 +1,6 @@
-#### This documentation is aimed at modders. It displays a template for weapon definitions as well as its contained types (warheads and projectiles) with default values and developer commentary. Please do not edit it directly, but add new `[Desc("String")]` tags to the source code.
-
-This file has been automatically generated for version **{DEV_VERSION}** of OpenRA.
+#### This documentation is aimed at modders. It displays a template for weapon definitions as well as its contained types (warheads and projectiles) with default values and developer commentary.
+#### Please do not edit it directly, but add new `[Desc("String")]` tags to the source code.
+#### This file has been automatically generated for version `{DEV_VERSION}` of OpenRA.
 
 #
 
@@ -26,9 +26,10 @@ This file has been automatically generated for version **{DEV_VERSION}** of Open
 | BurstDelays | 5 | Collection of Integer |  | Delay in ticks between firing shots from the same ammo magazine. If one entry, it will be used for all bursts. If multiple entries, their number needs to match Burst - 1. |
 | MinRange | 0c0 | 1D World Distance |  | The minimum range the weapon can fire. |
 | TargetActorCenter | False | Boolean |  | Does this weapon aim at the target's center regardless of other targetable offsets? |
-| Projectile |  | Projectile | LoadUsing(LoadProjectile) |  |
-| Warheads |  | Collection of Warhead | LoadUsing(LoadWarheads) |  |
+| Projectile |  | Projectile |  |  |
+| Warheads |  | Collection of Warhead |  |  |
 
+#
 
 ## OpenRA.Mods.Cnc.Projectiles
 
@@ -47,6 +48,7 @@ This file has been automatically generated for version **{DEV_VERSION}** of Open
 | DamageDuration | 1 | Integer |  |  |
 | TrackTarget | True | Boolean |  |  |
 
+#
 
 ## OpenRA.Mods.Common.Projectiles
 
@@ -72,6 +74,7 @@ This file has been automatically generated for version **{DEV_VERSION}** of Open
 | Color | FF0000 | Color (RRGGBB[AA] notation) |  | Color of the beam. |
 | UsePlayerColor | False | Boolean |  | Beam color is the player's color. |
 
+#
 
 ### Bullet
 #### 
@@ -109,6 +112,7 @@ This file has been automatically generated for version **{DEV_VERSION}** of Open
 | ContrailDelay | 1 | Integer |  |  |
 | ContrailWidth | 0c64 | 1D World Distance |  |  |
 
+#
 
 ### GravityBomb
 #### 
@@ -125,6 +129,7 @@ This file has been automatically generated for version **{DEV_VERSION}** of Open
 | Velocity | 0,0,0 | 3D World Vector |  | Projectile movement vector per tick (forward, right, up), use negative values for opposite directions. |
 | Acceleration | 0,0,-15 | 3D World Vector |  | Value added to Velocity every tick. |
 
+#
 
 ### InstantHit
 #### Simple, invisible, usually direct-on-target projectile.
@@ -137,6 +142,7 @@ This file has been automatically generated for version **{DEV_VERSION}** of Open
 | Width | 0c1 | 1D World Distance |  | The width of the projectile. |
 | BlockerScanRadius | -0c1 | 1D World Distance |  | Scan radius for actors with projectile-blocking trait. If set to a negative value (default), it will automatically scale to the blocker with the largest health shape. Only set custom values if you know what you're doing. |
 
+#
 
 ### LaserZap
 #### Not a sprite, but an engine effect.
@@ -168,6 +174,7 @@ This file has been automatically generated for version **{DEV_VERSION}** of Open
 | LaunchEffectSequence |  | String | SequenceReference(LaunchEffectImage) | Launch effect sequence to play. |
 | LaunchEffectPalette | effect | String | PaletteReference(False) | Palette to use for launch effect. |
 
+#
 
 ### Missile
 #### 
@@ -220,6 +227,7 @@ This file has been automatically generated for version **{DEV_VERSION}** of Open
 | AllowSnapping | False | Boolean |  | Allow the missile to snap to the target, meaning jumping to the target immediately when the missile enters the radius of the current speed around the target. |
 | CloseEnough | 0c298 | 1D World Distance |  | Explodes when inside this proximity radius to target. Note: If this value is lower than the missile speed, this check might not trigger fast enough, causing the missile to fly past the target. |
 
+#
 
 ### Railgun
 #### Laser effect with helix coiling around.
@@ -250,12 +258,14 @@ This file has been automatically generated for version **{DEV_VERSION}** of Open
 | HitAnimSequence | idle | String | SequenceReference(HitAnim) | Sequence of impact animation to use. |
 | HitAnimPalette | effect | String | PaletteReference(False) |  |
 
+#
 
 ## OpenRA.Mods.Common.Warheads
 
 ### ChangeOwnerWarhead
 #### Interacts with the TemporaryOwnerManager trait.
-Inherits from: `Warhead`
+Inherits from: [`Warhead`](#warhead).
+
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -269,10 +279,12 @@ Inherits from: `Warhead`
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
+#
 
 ### CreateEffectWarhead
 #### 
-Inherits from: `Warhead`
+Inherits from: [`Warhead`](#warhead).
+
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -293,10 +305,12 @@ Inherits from: `Warhead`
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
+#
 
 ### CreateResourceWarhead
 #### 
-Inherits from: `Warhead`
+Inherits from: [`Warhead`](#warhead).
+
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -310,10 +324,12 @@ Inherits from: `Warhead`
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
+#
 
 ### DestroyResourceWarhead
 #### 
-Inherits from: `Warhead`
+Inherits from: [`Warhead`](#warhead).
+
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -328,10 +344,12 @@ Inherits from: `Warhead`
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
+#
 
 ### FireClusterWarhead
 #### 
-Inherits from: `Warhead`
+Inherits from: [`Warhead`](#warhead).
+
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -347,10 +365,12 @@ Inherits from: `Warhead`
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
+#
 
 ### FlashPaletteEffectWarhead
 #### Used to trigger a FlashPaletteEffect trait on the world actor.
-Inherits from: `Warhead`
+Inherits from: [`Warhead`](#warhead).
+
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -364,10 +384,12 @@ Inherits from: `Warhead`
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
+#
 
 ### GrantExternalConditionWarhead
 #### 
-Inherits from: `Warhead`
+Inherits from: [`Warhead`](#warhead).
+
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -382,10 +404,12 @@ Inherits from: `Warhead`
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
+#
 
 ### HealthPercentageDamageWarhead
 #### 
-Inherits from: `TargetDamageWarhead`, `DamageWarhead`, `Warhead`
+Inherits from: [`TargetDamageWarhead`](#targetdamagewarhead), [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
+
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -401,10 +425,12 @@ Inherits from: `TargetDamageWarhead`, `DamageWarhead`, `Warhead`
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
+#
 
 ### LeaveSmudgeWarhead
 #### 
-Inherits from: `Warhead`
+Inherits from: [`Warhead`](#warhead).
+
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -419,10 +445,12 @@ Inherits from: `Warhead`
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
+#
 
 ### ShakeScreenWarhead
 #### Makes the screen shake.
-Inherits from: `Warhead`
+Inherits from: [`Warhead`](#warhead).
+
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -437,10 +465,12 @@ Inherits from: `Warhead`
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
+#
 
 ### SpreadDamageWarhead
 #### 
-Inherits from: `DamageWarhead`, `Warhead`
+Inherits from: [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
+
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -459,10 +489,12 @@ Inherits from: `DamageWarhead`, `Warhead`
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
+#
 
 ### TargetDamageWarhead
 #### 
-Inherits from: `DamageWarhead`, `Warhead`
+Inherits from: [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
+
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -478,12 +510,14 @@ Inherits from: `DamageWarhead`, `Warhead`
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
+#
 
 ## OpenRA.Mods.D2k.Warheads
 
 ### DamagesConcreteWarhead
 #### Interacts with the BuildableTerrainLayer trait.
-Inherits from: `Warhead`
+Inherits from: [`Warhead`](#warhead).
+
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -495,4 +529,6 @@ Inherits from: `Warhead`
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
+
+#
 
