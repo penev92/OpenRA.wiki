@@ -1,6 +1,6 @@
-#### This documentation is aimed at modders. It displays a template for weapon definitions as well as its contained types (warheads and projectiles) with default values and developer commentary. Please do not edit it directly, but add new `[Desc("String")]` tags to the source code.
-
-This file has been automatically generated for version **{DEV_VERSION}** of OpenRA.
+#### This documentation is aimed at modders. It displays all traits with their properties and their default values plus developer commentary.
+#### Please do not edit it directly, but add new `[Desc("String")]` tags to the source code.
+#### This file has been automatically generated for version `{DEV_VERSION}` of OpenRA.
 
 #
 
@@ -1233,5 +1233,343 @@ Requires trait(s): [`BodyOrientation`](#bodyorientation), [`RenderSprites`](#ren
 | IsPlayerPalette | False | Boolean |  | Palette is a player palette BaseName. |
 | PauseOnCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to pause this trait. |
 | RequiresCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to enable this trait. |
+
+#
+
+### WithHarvesterSpriteBody
+#### 
+Inherits from: [`WithFacingSpriteBody`](#withfacingspritebody), [`WithSpriteBody`](#withspritebody), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
+
+Requires trait(s): [`BodyOrientation`](#bodyorientation), [`Harvester`](#harvester), [`RenderSprites`](#rendersprites).
+
+| Property | Default Value | Type | Attributes | Description |
+| -------- | ------------- | ---- | ---------- | ----------- |
+| ImageByFullness |  | Collection of String |  | Images switched between depending on fullness of harvester. Overrides RenderSprites.Image. |
+| StartSequence |  | String | SequenceReference(None) | Animation to play when the actor is created. |
+| Sequence | idle | String | SequenceReference(None) | Animation to play when the actor is idle. |
+| Name | body | String |  | Identifier used to assign modifying traits to this sprite body. |
+| ForceToGround | False | Boolean |  | Forces sprite body to be rendered on ground regardless of actor altitude (for example for custom shadow sprites). |
+| Palette |  | String | PaletteReference(IsPlayerPalette) | Custom palette name. |
+| IsPlayerPalette | False | Boolean |  | Palette is a player palette BaseName. |
+| PauseOnCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to pause this trait. |
+| RequiresCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to enable this trait. |
+
+#
+
+### WithLandingCraftAnimation
+#### 
+Inherits from: [`Trait`](#trait).
+
+Requires trait(s): [`Cargo`](#cargo), [`WithSpriteBody`](#withspritebody).
+
+| Property | Default Value | Type | Attributes | Description |
+| -------- | ------------- | ---- | ---------- | ----------- |
+| OpenTerrainTypes | Clear | Set of String |  |  |
+| OpenSequence | open | String | SequenceReference(None) |  |
+| CloseSequence | close | String | SequenceReference(None) |  |
+| UnloadSequence | unload | String | SequenceReference(None) |  |
+| Body | body | String |  | Which sprite body to play the animation on. |
+
+#
+
+### WithSplitAttackPaletteInfantryBody
+#### 
+Inherits from: [`WithInfantryBody`](#withinfantrybody), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
+
+Requires trait(s): [`RenderSprites`](#rendersprites).
+
+| Property | Default Value | Type | Attributes | Description |
+| -------- | ------------- | ---- | ---------- | ----------- |
+| SplitAttackPalette |  | String | PaletteReference(False) | Palette to use for the split attack rendering. |
+| SplitAttackSuffix | muzzle | String |  | Sequence suffix to use. |
+| MinIdleDelay | 30 | Integer |  |  |
+| MaxIdleDelay | 110 | Integer |  |  |
+| MoveSequence | run | String | SequenceReference(None) |  |
+| DefaultAttackSequence |  | String | SequenceReference(None) |  |
+| AttackSequences |  | Dictionary with Key: String, Value Collection of String | SequenceReference(None) | Attack sequence to use for each armament. A dictionary of [armament name]: [sequence name(s)]. Multiple sequence names can be defined to specify per-burst animations. |
+| IdleSequences |  | Collection of String | SequenceReference(None) |  |
+| StandSequences | stand | Collection of String | SequenceReference(None) |  |
+| Palette |  | String | PaletteReference(IsPlayerPalette) | Custom palette name |
+| IsPlayerPalette | False | Boolean |  | Palette is a player palette BaseName |
+| RequiresCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to enable this trait. |
+
+#
+
+### WithTeslaChargeAnimation
+#### This actor displays a charge-up animation before firing.
+Inherits from: [`Trait`](#trait).
+
+Requires trait(s): [`RenderSprites`](#rendersprites), [`WithSpriteBody`](#withspritebody).
+
+| Property | Default Value | Type | Attributes | Description |
+| -------- | ------------- | ---- | ---------- | ----------- |
+| ChargeSequence | active | String | SequenceReference(None) | Sequence to use for charge animation. |
+| Body | body | String |  | Which sprite body to play the animation on. |
+
+#
+
+### WithTeslaChargeOverlay
+#### Rendered together with AttackCharge.
+Inherits from: [`Trait`](#trait).
+
+Requires trait(s): [`RenderSprites`](#rendersprites).
+
+| Property | Default Value | Type | Attributes | Description |
+| -------- | ------------- | ---- | ---------- | ----------- |
+| Sequence | active | String | SequenceReference(None) | Sequence name to use |
+| Palette |  | String | PaletteReference(IsPlayerPalette) | Custom palette name |
+| IsPlayerPalette | False | Boolean |  | Custom palette is a player palette BaseName |
+
+#
+
+### WithVoxelUnloadBody
+#### 
+Inherits from: [`Trait`](#trait).
+
+Requires trait(s): [`RenderVoxels`](#rendervoxels).
+
+| Property | Default Value | Type | Attributes | Description |
+| -------- | ------------- | ---- | ---------- | ----------- |
+| UnloadSequence | unload | String |  | Voxel sequence name to use when docked to a refinery. |
+| IdleSequence | idle | String |  | Voxel sequence name to use when undocked from a refinery. |
+| ShowShadow | True | Boolean |  | Defines if the Voxel should have a shadow. |
+
+#
+
+### WithVoxelWalkerBody
+#### 
+Inherits from: [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
+
+Requires trait(s): [`RenderVoxels`](#rendervoxels).
+
+| Property | Default Value | Type | Attributes | Description |
+| -------- | ------------- | ---- | ---------- | ----------- |
+| Sequence | idle | String |  |  |
+| TickRate | 5 | Integer |  | The speed of the walker's legs. |
+| ShowShadow | True | Boolean |  | Defines if the Voxel should have a shadow. |
+| PauseOnCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to pause this trait. |
+| RequiresCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to enable this trait. |
+
+#
+
+## OpenRA.Mods.Common.Commands
+
+### ChatCommands
+#### Enables commands triggered by typing them into the chatbox. Attach this to the world actor.
+Inherits from: [`TraitInfo`1`](#traitinfo`1), [`Trait`](#trait).
+
+
+#
+
+### DebugVisualizationCommands
+#### Enables visualization commands via the chatbox. Attach this to the world actor.
+Inherits from: [`TraitInfo`1`](#traitinfo`1), [`Trait`](#trait).
+
+
+#
+
+### DevCommands
+#### Enables developer cheats via the chatbox. Attach this to the world actor.
+Inherits from: [`TraitInfo`1`](#traitinfo`1), [`Trait`](#trait).
+
+
+#
+
+### HelpCommand
+#### Shows a list of available commands in the chatbox. Attach this to the world actor.
+Inherits from: [`TraitInfo`1`](#traitinfo`1), [`Trait`](#trait).
+
+
+#
+
+### PlayerCommands
+#### Allows the player to pause or surrender the game via the chatbox. Attach this to the world actor.
+Inherits from: [`TraitInfo`1`](#traitinfo`1), [`Trait`](#trait).
+
+
+#
+
+## OpenRA.Mods.Common.Scripting
+
+### LuaScript
+#### Part of the new Lua API.
+Inherits from: [`Trait`](#trait).
+
+Requires trait(s): [`SpawnMapActors`](#spawnmapactors).
+
+| Property | Default Value | Type | Attributes | Description |
+| -------- | ------------- | ---- | ---------- | ----------- |
+| Scripts |  | Set of String |  |  |
+
+#
+
+### ScriptTriggers
+#### Allows map scripts to attach triggers to this actor via the Triggers global.
+Inherits from: [`Trait`](#trait).
+
+
+#
+
+## OpenRA.Mods.Common.Traits
+
+### AcceptsDeliveredCash
+#### Tag trait for actors with `DeliversCash`.
+Inherits from: [`Trait`](#trait).
+
+
+| Property | Default Value | Type | Attributes | Description |
+| -------- | ------------- | ---- | ---------- | ----------- |
+| ValidTypes |  | Set of String |  | Accepted `DeliversCash` types. Leave empty to accept all types. |
+| ValidRelationships | Ally | PlayerRelationship |  | Player relationships the owner of the delivering actor needs. |
+| Sounds |  | Collection of String |  | Play a randomly selected sound from this list when accepting cash. |
+
+#
+
+### AcceptsDeliveredExperience
+#### Tag trait for actors with `DeliversExperience`.
+Inherits from: [`Trait`](#trait).
+
+Requires trait(s): [`GainsExperience`](#gainsexperience).
+
+| Property | Default Value | Type | Attributes | Description |
+| -------- | ------------- | ---- | ---------- | ----------- |
+| ValidTypes |  | Set of String |  | Accepted `DeliversExperience` types. Leave empty to accept all types. |
+| ValidRelationships | Ally | PlayerRelationship |  | Player relationships the owner of the delivering actor needs. |
+
+#
+
+### ActorSpawner
+#### An actor with this trait indicates a valid spawn point for actors of ActorSpawnManager.
+Inherits from: [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
+
+
+| Property | Default Value | Type | Attributes | Description |
+| -------- | ------------- | ---- | ---------- | ----------- |
+| Types |  | Set of String |  | Type of ActorSpawner with which it connects. |
+| RequiresCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to enable this trait. |
+
+#
+
+### Aircraft
+#### 
+Inherits from: [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
+
+
+| Property | Default Value | Type | Attributes | Description |
+| -------- | ------------- | ---- | ---------- | ----------- |
+| IdleBehavior | None | IdleBehaviorType |  | Behavior when aircraft becomes idle. Options are Land, ReturnToBase, LeaveMap, and None. 'Land' will behave like 'None' (hover or circle) if a suitable landing site is not available. |
+| CruiseAltitude | 1c256 | 1D World Distance |  |  |
+| Repulsable | True | Boolean |  | Whether the aircraft can be repulsed. |
+| IdealSeparation | 1c682 | 1D World Distance |  | The distance it tries to maintain from other aircraft if repulsable. |
+| RepulsionSpeed | -1 | Integer |  | The speed at which the aircraft is repulsed from other aircraft. Specify -1 for normal movement speed. |
+| InitialFacing | 0 | 1D World Angle |  |  |
+| TurnSpeed | 512 | 1D World Angle |  | Speed at which the actor turns. |
+| IdleTurnSpeed |  | 1D World Angle (optional) |  | Turn speed to apply when aircraft flies in circles while idle. Defaults to TurnSpeed if undefined. |
+| Speed | 1 | Integer |  | Maximum flight speed when cruising. |
+| IdleSpeed | -1 | Integer |  | If non-negative, force the aircraft to move in circles at this speed when idle (a speed of 0 means don't move), ignoring CanHover. |
+| Pitch | 0 | 1D World Angle |  | Body pitch when flying forwards. Only relevant for voxel aircraft. |
+| PitchSpeed | 0 | 1D World Angle |  | Pitch steps to apply each tick when starting/stopping. |
+| Roll | 0 | 1D World Angle |  | Body roll when turning. Only relevant for voxel aircraft. |
+| IdleRoll |  | 1D World Angle (optional) |  | Body roll to apply when aircraft flies in circles while idle. Defaults to Roll if undefined. Only relevant for voxel aircraft. |
+| RollSpeed | 0 | 1D World Angle |  | Roll steps to apply each tick when turning. |
+| MinAirborneAltitude | 1 | Integer |  | Minimum altitude where this aircraft is considered airborne. |
+| LandableTerrainTypes |  | Set of String |  |  |
+| MoveIntoShroud | True | Boolean |  | Can the actor be ordered to move in to shroud? |
+| Crushes |  | Collection of CrushClass |  | e.g. crate, wall, infantry |
+| CrushDamageTypes |  | Collection of DamageType |  | Types of damage that are caused while crushing. Leave empty for no damage types. |
+| Voice | Action | String | VoiceReference |  |
+| TargetLineColor | 008000 | Color (RRGGBB[AA] notation) |  | Color to use for the target line for regular move orders. |
+| AirborneCondition |  | String | GrantedConditionReference | The condition to grant to self while airborne. |
+| CruisingCondition |  | String | GrantedConditionReference | The condition to grant to self while at cruise altitude. |
+| CanHover | False | Boolean |  | Can the actor hover in place mid-air? If not, then the actor will have to remain in motion (circle around). |
+| CanSlide | False | Boolean |  | Can the actor immediately change direction without turning first (doesn't need to fly in a curve)? |
+| VTOL | False | Boolean |  | Does the actor land and take off vertically? |
+| TurnToLand | False | Boolean |  | Does this VTOL actor need to turn before landing (on terrain)? |
+| TakeOffOnResupply | False | Boolean |  | Does this actor automatically take off after resupplying? |
+| TakeOffOnCreation | True | Boolean |  | Does this actor automatically take off after creation? |
+| CanForceLand | True | Boolean |  | Can this actor be given an explicit land order using the force-move modifier? |
+| LandAltitude | 0c0 | 1D World Distance |  | Altitude at which the aircraft considers itself landed. |
+| LandRange | 5c0 | 1D World Distance |  | Range to search for an alternative landing location if the ordered cell is blocked. |
+| MaximumPitch | 28 | 1D World Angle |  | How fast this actor ascends or descends during horizontal movement. |
+| AltitudeVelocity | 0c43 | 1D World Distance |  | How fast this actor ascends or descends when moving vertically only (vertical take off/landing or hovering towards CruiseAltitude). |
+| TakeoffSounds |  | Collection of String |  | Sounds to play when the actor is taking off. |
+| LandingSounds |  | Collection of String |  | Sounds to play when the actor is landing. |
+| WaitDistanceFromResupplyBase | 3c0 | 1D World Distance |  | The distance of the resupply base that the aircraft will wait for its turn. |
+| NumberOfTicksToVerifyAvailableAirport | 150 | Integer |  | The number of ticks that a airplane will wait to make a new search for an available airport. |
+| PreviewFacing | 384 | 1D World Angle |  | Facing to use for actor previews (map editor, color picker, etc) |
+| EditorFacingDisplayOrder | 3 | Integer |  | Display order for the facing slider in the map editor |
+| RequireForceMoveCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition under which the regular (non-force) move cursor is disabled. |
+| Cursor | move | String | CursorReference(0) | Cursor to display when a move order can be issued at target location. |
+| BlockedCursor | move-blocked | String | CursorReference(0) | Cursor to display when a move order cannot be issued at target location. |
+| EnterCursor | enter | String | CursorReference(0) | Cursor to display when able to land at target building. |
+| EnterBlockedCursor | enter-blocked | String | CursorReference(0) | Cursor to display when unable to land at target building. |
+| PauseOnCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to pause this trait. |
+| RequiresCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to enable this trait. |
+
+#
+
+### AttackAircraft
+#### 
+Inherits from: [`AttackFollow`](#attackfollow), [`AttackBase`](#attackbase), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
+
+Requires trait(s): [`Aircraft`](#aircraft).
+
+| Property | Default Value | Type | Attributes | Description |
+| -------- | ------------- | ---- | ---------- | ----------- |
+| AttackType | Default | AirAttackType |  | Attack behavior. Currently supported types are: Default: Attack while following the default movement rules. Hover: Hover, even if the Aircraft can't hover while idle. Strafe: Perform a fixed-length attack run on the target. |
+| StrafeRunLength | 0c0 | 1D World Distance |  | Distance the strafing aircraft makes to a target before turning for another pass. When set to WDist.Zero this defaults to the maximum armament range. |
+| AbortOnResupply | True | Boolean |  | Does this actor cancel its attack activity when it needs to resupply? Setting this to 'false' will make the actor resume attack after reloading. |
+| OpportunityFire | True | Boolean |  | Automatically acquire and fire on targets of opportunity when not actively attacking. |
+| PersistentTargeting | True | Boolean |  | Keep firing on targets even after attack order is cancelled |
+| RangeMargin | 1c0 | 1D World Distance |  | Range to stay away from min and max ranges to give some leeway if the target starts moving. |
+| Armaments | primary, secondary | Collection of String |  | Armament names |
+| Cursor |  | String | CursorReference(0) | Cursor to display when hovering over a valid target. |
+| OutsideRangeCursor |  | String | CursorReference(0) | Cursor to display when hovering over a valid target that is outside of range. |
+| TargetLineColor | DC143C | Color (RRGGBB[AA] notation) |  | Color to use for the target line. |
+| AttackRequiresEnteringCell | False | Boolean |  | Does the attack type require the attacker to enter the target's cell? |
+| TargetFrozenActors | False | Boolean |  | Allow firing into the fog to target frozen actors without requiring force-fire. |
+| ForceFireIgnoresActors | False | Boolean |  | Force-fire mode ignores actors and targets the ground instead. |
+| OutsideRangeRequiresForceFire | False | Boolean |  | Force-fire mode is required to enable targeting against targets outside of range. |
+| Voice | Action | String | VoiceReference |  |
+| FacingTolerance | 512 | 1D World Angle |  | Tolerance for attack angle. Range [0, 512], 512 covers 360 degrees. |
+| PauseOnCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to pause this trait. |
+| RequiresCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to enable this trait. |
+
+#
+
+### AttackBomber
+#### 
+Inherits from: [`AttackBase`](#attackbase), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
+
+
+| Property | Default Value | Type | Attributes | Description |
+| -------- | ------------- | ---- | ---------- | ----------- |
+| Armaments | primary, secondary | Collection of String |  | Armament names |
+| Cursor |  | String | CursorReference(0) | Cursor to display when hovering over a valid target. |
+| OutsideRangeCursor |  | String | CursorReference(0) | Cursor to display when hovering over a valid target that is outside of range. |
+| TargetLineColor | DC143C | Color (RRGGBB[AA] notation) |  | Color to use for the target line. |
+| AttackRequiresEnteringCell | False | Boolean |  | Does the attack type require the attacker to enter the target's cell? |
+| TargetFrozenActors | False | Boolean |  | Allow firing into the fog to target frozen actors without requiring force-fire. |
+| ForceFireIgnoresActors | False | Boolean |  | Force-fire mode ignores actors and targets the ground instead. |
+| OutsideRangeRequiresForceFire | False | Boolean |  | Force-fire mode is required to enable targeting against targets outside of range. |
+| Voice | Action | String | VoiceReference |  |
+| FacingTolerance | 512 | 1D World Angle |  | Tolerance for attack angle. Range [0, 512], 512 covers 360 degrees. |
+| PauseOnCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to pause this trait. |
+| RequiresCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to enable this trait. |
+
+#
+
+### FallsToEarth
+#### Causes aircraft husks that are spawned in the air to crash to the ground.
+Inherits from: [`Trait`](#trait).
+
+Requires trait(s): [`Aircraft`](#aircraft).
+
+| Property | Default Value | Type | Attributes | Description |
+| -------- | ------------- | ---- | ---------- | ----------- |
+| Explosion | UnitExplode | String | WeaponReference | Explosion weapon that triggers when hitting ground. |
+| MaximumSpinSpeed |  | 1D World Angle (optional) |  | Limit the maximum spin (in angle units per tick) that can be achieved while crashing. 0 disables spinning. Leave undefined for no limit. |
+| Moves | False | Boolean |  | Does the aircraft (husk) move forward at aircraft speed? |
+| Velocity | 0c43 | 1D World Distance |  | Velocity (per tick) at which aircraft falls to ground. |
 
 #
