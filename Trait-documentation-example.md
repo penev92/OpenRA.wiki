@@ -1,8 +1,6 @@
-#### This documentation is aimed at modders. It displays all traits with their properties and their default values plus developer commentary.
-#### Please do not edit it directly, but add new `[Desc("String")]` tags to the source code.
-#### This file has been automatically generated for version `{DEV_VERSION}` of OpenRA.
+This documentation is aimed at modders. Please do not edit it directly, but add new `[Desc("String")]` tags to the source code. This file has been automatically generated for version `{DEV_VERSION}` of OpenRA.
 
-#
+Listed below are all traits with their properties and their default values plus developer commentary:
 
 ## OpenRA.Mods.Cnc.Traits
 
@@ -564,7 +562,7 @@ Inherits from: [`Trait`](#trait).
 
 ### PortableChrono
 #### 
-Inherits from: [`Trait`](#trait).
+Inherits from: [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
 
 | Property | Default Value | Type | Attributes | Description |
@@ -585,6 +583,8 @@ Inherits from: [`Trait`](#trait).
 | CircleBorderColor | 00000060 | Color (RRGGBB[AA] notation) |  | Range circle border color. |
 | CircleBorderWidth | 3 | Real Number |  | Range circle border width. |
 | TargetLineColor | 7CFC00 | Color (RRGGBB[AA] notation) |  | Color to use for the target line. |
+| PauseOnCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to pause this trait. |
+| RequiresCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to enable this trait. |
 
 #
 
@@ -1556,20 +1556,5 @@ Inherits from: [`AttackBase`](#attackbase), [`PausableConditionalTrait`](#pausab
 | FacingTolerance | 512 | 1D World Angle |  | Tolerance for attack angle. Range [0, 512], 512 covers 360 degrees. |
 | PauseOnCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to pause this trait. |
 | RequiresCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to enable this trait. |
-
-#
-
-### FallsToEarth
-#### Causes aircraft husks that are spawned in the air to crash to the ground.
-Inherits from: [`Trait`](#trait).
-
-Requires trait(s): [`Aircraft`](#aircraft).
-
-| Property | Default Value | Type | Attributes | Description |
-| -------- | ------------- | ---- | ---------- | ----------- |
-| Explosion | UnitExplode | String | WeaponReference | Explosion weapon that triggers when hitting ground. |
-| MaximumSpinSpeed |  | 1D World Angle (optional) |  | Limit the maximum spin (in angle units per tick) that can be achieved while crashing. 0 disables spinning. Leave undefined for no limit. |
-| Moves | False | Boolean |  | Does the aircraft (husk) move forward at aircraft speed? |
-| Velocity | 0c43 | 1D World Distance |  | Velocity (per tick) at which aircraft falls to ground. |
 
 #
