@@ -1,8 +1,6 @@
-#### This documentation is aimed at modders. It displays a template for weapon definitions as well as its contained types (warheads and projectiles) with default values and developer commentary.
-#### Please do not edit it directly, but add new `[Desc("String")]` tags to the source code.
-#### This file has been automatically generated for version `{DEV_VERSION}` of OpenRA.
+This documentation is aimed at modders. Please do not edit it directly, but add new `[Desc("String")]` tags to the source code. This file has been automatically generated for version `{DEV_VERSION}` of OpenRA.
 
-#
+Listed below are a template for weapon definitions as well as its contained types (warheads and projectiles) with default values and developer commentary:
 
 ## OpenRA.GameRules
 
