@@ -8,9 +8,9 @@ Listed below are all traits with their properties and their default values plus 
 
 #### Move onto the target then execute the attack.
 
-Inherits from: [`AttackFrontalInfo`](#attackfrontalinfo), [`AttackBaseInfo`](#attackbaseinfo), [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`AttackFrontal`](#attackfrontal), [`AttackBase`](#attackbase), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
-Requires trait(s): [`MobileInfo`](#mobileinfo).
+Requires trait(s): [`Mobile`](#mobile).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -35,9 +35,9 @@ Requires trait(s): [`MobileInfo`](#mobileinfo).
 
 #### Actor's turret rises from the ground before attacking.
 
-Inherits from: [`AttackTurretedInfo`](#attackturretedinfo), [`AttackFollowInfo`](#attackfollowinfo), [`AttackBaseInfo`](#attackbaseinfo), [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`AttackTurreted`](#attackturreted), [`AttackFollow`](#attackfollow), [`AttackBase`](#attackbase), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
-Requires trait(s): [`BuildingInfo`](#buildinginfo), [`TurretedInfo`](#turretedinfo), [`WithEmbeddedTurretSpriteBodyInfo`](#withembeddedturretspritebodyinfo).
+Requires trait(s): [`Building`](#building), [`Turreted`](#turreted), [`WithEmbeddedTurretSpriteBody`](#withembeddedturretspritebody).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -71,9 +71,9 @@ Requires trait(s): [`BuildingInfo`](#buildinginfo), [`TurretedInfo`](#turretedin
 
 #### Actor has a visual turret used to attack.
 
-Inherits from: [`AttackTurretedInfo`](#attackturretedinfo), [`AttackFollowInfo`](#attackfollowinfo), [`AttackBaseInfo`](#attackbaseinfo), [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`AttackTurreted`](#attackturreted), [`AttackFollow`](#attackfollow), [`AttackBase`](#attackbase), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
-Requires trait(s): [`TDGunboatInfo`](#tdgunboatinfo), [`TurretedInfo`](#turretedinfo).
+Requires trait(s): [`TDGunboat`](#tdgunboat), [`Turreted`](#turreted).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -100,7 +100,7 @@ Requires trait(s): [`TDGunboatInfo`](#tdgunboatinfo), [`TurretedInfo`](#turreted
 
 #### Implements the charge-then-burst attack logic specific to the RA tesla coil.
 
-Inherits from: [`AttackBaseInfo`](#attackbaseinfo), [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`AttackBase`](#attackbase), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -128,9 +128,9 @@ Inherits from: [`AttackBaseInfo`](#attackbaseinfo), [`PausableConditionalTraitIn
 
 #### Creates a free duplicate of produced units.
 
-Inherits from: [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
-Requires trait(s): [`ExitInfo`](#exitinfo), [`ProductionInfo`](#productioninfo).
+Requires trait(s): [`Exit`](#exit), [`Production`](#production).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -142,9 +142,9 @@ Requires trait(s): [`ExitInfo`](#exitinfo), [`ProductionInfo`](#productioninfo).
 
 ### TiberianSunRefinery
 
-Inherits from: [`RefineryInfo`](#refineryinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`Refinery`](#refinery), [`Trait`](#trait).
 
-Requires trait(s): [`WithSpriteBodyInfo`](#withspritebodyinfo).
+Requires trait(s): [`WithSpriteBody`](#withspritebody).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -166,7 +166,7 @@ Requires trait(s): [`WithSpriteBodyInfo`](#withspritebodyinfo).
 
 #### Can be teleported via Chronoshift power.
 
-Inherits from: [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -183,7 +183,7 @@ Inherits from: [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#t
 
 #### Fudge the coordinate system angles like the early games (for sprite sequences that use classic facing fudge).
 
-Inherits from: [`BodyOrientationInfo`](#bodyorientationinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`BodyOrientation`](#bodyorientation), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -197,7 +197,7 @@ Inherits from: [`BodyOrientationInfo`](#bodyorientationinfo), [`TraitInfo`](#tra
 
 #### Actors with the "ClonesProducedUnits" trait will produce a free duplicate of me.
 
-Inherits from: [`TraitInfo`1`](#traitinfo`1), [`TraitInfo`](#traitinfo).
+Inherits from: [`TraitInfo`1`](#traitinfo`1), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -209,9 +209,9 @@ Inherits from: [`TraitInfo`1`](#traitinfo`1), [`TraitInfo`](#traitinfo).
 
 #### Implements the special case handling for the Chronoshiftable return on a construction yard. If ReturnOriginalActorOnCondition evaluates true and the actor is not being sold then OriginalActor will be returned to the origin. Otherwise, a vortex animation is played and damage is dealt each tick, ignoring modifiers.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
-Requires trait(s): [`HealthInfo`](#healthinfo), [`WithSpriteBodyInfo`](#withspritebodyinfo).
+Requires trait(s): [`Health`](#health), [`WithSpriteBody`](#withspritebody).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -232,9 +232,9 @@ Requires trait(s): [`HealthInfo`](#healthinfo), [`WithSpriteBodyInfo`](#withspri
 
 #### Overrides the default Tooltip when this actor is disguised (aids in deceiving enemy players).
 
-Inherits from: [`TooltipInfo`](#tooltipinfo), [`TooltipInfoBase`](#tooltipinfobase), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`Tooltip`](#tooltip), [`TooltipInfoBase`](#tooltipinfobase), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
-Requires trait(s): [`DisguiseInfo`](#disguiseinfo).
+Requires trait(s): [`Disguise`](#disguise).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -254,7 +254,7 @@ Requires trait(s): [`DisguiseInfo`](#disguiseinfo).
 
 #### Provides access to the disguise command, which makes the actor appear to be another player's actor.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -272,7 +272,7 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 #### Converts damage to a charge level of a GrantPrerequisiteChargeDrainPower.
 
-Inherits from: [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -287,7 +287,7 @@ Inherits from: [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#t
 
 #### Allows this actor to be the target of an attack leap.
 
-Inherits from: [`TraitInfo`1`](#traitinfo`1), [`TraitInfo`](#traitinfo).
+Inherits from: [`TraitInfo`1`](#traitinfo`1), [`Trait`](#trait).
 
 
 #
@@ -296,7 +296,7 @@ Inherits from: [`TraitInfo`1`](#traitinfo`1), [`TraitInfo`](#traitinfo).
 
 #### Will open and be passable for actors that appear friendly when there are no enemies in range.
 
-Inherits from: [`BuildingInfo`](#buildinginfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`Building`](#building), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -321,9 +321,9 @@ Inherits from: [`BuildingInfo`](#buildinginfo), [`TraitInfo`](#traitinfo).
 
 #### Updates frozen actors of actors that change owners, are sold or die whilst having an active GPS power.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
-Requires trait(s): [`FrozenUnderFogInfo`](#frozenunderfoginfo).
+Requires trait(s): [`FrozenUnderFog`](#frozenunderfog).
 
 
 #
@@ -332,7 +332,7 @@ Requires trait(s): [`FrozenUnderFogInfo`](#frozenunderfoginfo).
 
 #### Show an indicator revealing the actor underneath the fog when a GPSWatcher is activated.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -346,16 +346,16 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 #### Required for `GpsPower`. Attach this to the player actor.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 
 #
 
 ### HarvesterHuskModifier
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
-Requires trait(s): [`HarvesterInfo`](#harvesterinfo).
+Requires trait(s): [`Harvester`](#harvester).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -368,7 +368,7 @@ Requires trait(s): [`HarvesterInfo`](#harvesterinfo).
 
 #### Funds are transferred from the owner to the infiltrator.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -386,7 +386,7 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 #### Reveals a decoration sprite to the indicated players when infiltrated.
 
-Inherits from: [`WithDecorationInfo`](#withdecorationinfo), [`WithDecorationBaseInfo`](#withdecorationbaseinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`WithDecoration`](#withdecoration), [`WithDecorationBase`](#withdecorationbase), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -411,7 +411,7 @@ Inherits from: [`WithDecorationInfo`](#withdecorationinfo), [`WithDecorationBase
 
 #### Steal and reset the owner's exploration.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -423,7 +423,7 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 ### InfiltrateForPowerOutage
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -436,7 +436,7 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 ### InfiltrateForSupportPower
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -449,7 +449,7 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 ### InfiltrateForSupportPowerReset
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -463,7 +463,7 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 #### Transform into a different actor type.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -476,7 +476,7 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 ### Infiltrates
 
-Inherits from: [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -494,9 +494,9 @@ Inherits from: [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#t
 
 ### MadTank
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
-Requires trait(s): [`ExplodesInfo`](#explodesinfo), [`WithFacingSpriteBodyInfo`](#withfacingspritebodyinfo).
+Requires trait(s): [`Explodes`](#explodes), [`WithFacingSpriteBody`](#withfacingspritebody).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -519,7 +519,7 @@ Requires trait(s): [`ExplodesInfo`](#explodesinfo), [`WithFacingSpriteBodyInfo`]
 
 ### Mine
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -534,16 +534,16 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 #### Tag trait for stuff that should not trigger mines.
 
-Inherits from: [`TraitInfo`1`](#traitinfo`1), [`TraitInfo`](#traitinfo).
+Inherits from: [`TraitInfo`1`](#traitinfo`1), [`Trait`](#trait).
 
 
 #
 
 ### Minelayer
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
-Requires trait(s): [`RearmableInfo`](#rearmableinfo).
+Requires trait(s): [`Rearmable`](#rearmable).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -567,7 +567,7 @@ Requires trait(s): [`RearmableInfo`](#rearmableinfo).
 
 #### Apply palette full screen rotations during chronoshifts. Add this to the world actor.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -579,7 +579,7 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 #### Palette effect used for blinking "animations" on actors.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -592,7 +592,7 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 ### PortableChrono
 
-Inherits from: [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -619,9 +619,9 @@ Inherits from: [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), 
 
 ### WithBuildingBib
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
-Requires trait(s): [`BuildingInfo`](#buildinginfo), [`RenderSpritesInfo`](#renderspritesinfo).
+Requires trait(s): [`Building`](#building), [`RenderSprites`](#rendersprites).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -635,7 +635,7 @@ Requires trait(s): [`BuildingInfo`](#buildinginfo), [`RenderSpritesInfo`](#rende
 
 #### Gives additional cash when resources are delivered to refineries.
 
-Inherits from: [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -649,9 +649,9 @@ Inherits from: [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#t
 
 ### AttackOrderPower
 
-Inherits from: [`SupportPowerInfo`](#supportpowerinfo), [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`SupportPower`](#supportpower), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
-Requires trait(s): [`AttackBaseInfo`](#attackbaseinfo).
+Requires trait(s): [`AttackBase`](#attackbase).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -707,7 +707,7 @@ Requires trait(s): [`AttackBaseInfo`](#attackbaseinfo).
 
 ### ChronoshiftPower
 
-Inherits from: [`SupportPowerInfo`](#supportpowerinfo), [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`SupportPower`](#supportpower), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -771,7 +771,7 @@ Inherits from: [`SupportPowerInfo`](#supportpowerinfo), [`PausableConditionalTra
 
 ### DropPodsPower
 
-Inherits from: [`SupportPowerInfo`](#supportpowerinfo), [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`SupportPower`](#supportpower), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -836,7 +836,7 @@ Inherits from: [`SupportPowerInfo`](#supportpowerinfo), [`PausableConditionalTra
 
 #### Requires `GpsWatcher` on the player actor.
 
-Inherits from: [`SupportPowerInfo`](#supportpowerinfo), [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`SupportPower`](#supportpower), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -900,7 +900,7 @@ Inherits from: [`SupportPowerInfo`](#supportpowerinfo), [`PausableConditionalTra
 
 #### Grants a prerequisite while discharging at a configurable rate.
 
-Inherits from: [`SupportPowerInfo`](#supportpowerinfo), [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`SupportPower`](#supportpower), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -956,7 +956,7 @@ Inherits from: [`SupportPowerInfo`](#supportpowerinfo), [`PausableConditionalTra
 
 ### IonCannonPower
 
-Inherits from: [`SupportPowerInfo`](#supportpowerinfo), [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`SupportPower`](#supportpower), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1016,7 +1016,7 @@ Inherits from: [`SupportPowerInfo`](#supportpowerinfo), [`PausableConditionalTra
 
 ### TDGunboat
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1030,9 +1030,9 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 #### A special case trait that re-grants a timed external condition when this actor transforms. This trait does not work with permanently granted external conditions. This trait changes the external condition source, so cannot be used for conditions that may later be revoked
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
-Requires trait(s): [`TransformsInfo`](#transformsinfo).
+Requires trait(s): [`Transforms`](#transforms).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1044,7 +1044,7 @@ Requires trait(s): [`TransformsInfo`](#transformsinfo).
 
 #### Replace with another actor when a resource spawns adjacent.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1062,7 +1062,7 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 #### Adds the hard-coded shroud palette to the game
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1073,9 +1073,9 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 ### TSEditorResourceLayer
 
-Inherits from: [`EditorResourceLayerInfo`](#editorresourcelayerinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`EditorResourceLayer`](#editorresourcelayer), [`Trait`](#trait).
 
-Requires trait(s): [`EditorActorLayerInfo`](#editoractorlayerinfo).
+Requires trait(s): [`EditorActorLayer`](#editoractorlayer).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1088,9 +1088,9 @@ Requires trait(s): [`EditorActorLayerInfo`](#editoractorlayerinfo).
 
 ### TSResourceLayer
 
-Inherits from: [`ResourceLayerInfo`](#resourcelayerinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`ResourceLayer`](#resourcelayer), [`Trait`](#trait).
 
-Requires trait(s): [`BuildingInfluenceInfo`](#buildinginfluenceinfo).
+Requires trait(s): [`BuildingInfluence`](#buildinginfluence).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1105,7 +1105,7 @@ Requires trait(s): [`BuildingInfluenceInfo`](#buildinginfluenceinfo).
 
 #### Adds the hard-coded shroud palette to the game
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1117,7 +1117,7 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 #### Renders the Tiberian Sun Tiberium resources. Attach this to the world actor
 
-Inherits from: [`ResourceRendererInfo`](#resourcerendererinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`ResourceRenderer`](#resourcerenderer), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1133,7 +1133,7 @@ Inherits from: [`ResourceRendererInfo`](#resourcerendererinfo), [`TraitInfo`](#t
 
 #### Renders the Tiberian Sun Vein resources. Attach this to the world actor
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1148,7 +1148,7 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 ### VoxelNormalsPalette
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1161,7 +1161,7 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 #### Allows to play animations on resources. Attach this to the world actor.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1180,9 +1180,9 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 #### Renders the cargo loaded into the unit.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
-Requires trait(s): [`BodyOrientationInfo`](#bodyorientationinfo), [`CargoInfo`](#cargoinfo).
+Requires trait(s): [`BodyOrientation`](#bodyorientation), [`Cargo`](#cargo).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1193,9 +1193,9 @@ Requires trait(s): [`BodyOrientationInfo`](#bodyorientationinfo), [`CargoInfo`](
 
 ### WithDisguisingInfantryBody
 
-Inherits from: [`WithInfantryBodyInfo`](#withinfantrybodyinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`WithInfantryBody`](#withinfantrybody), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
-Requires trait(s): [`DisguiseInfo`](#disguiseinfo), [`RenderSpritesInfo`](#renderspritesinfo).
+Requires trait(s): [`Disguise`](#disguise), [`RenderSprites`](#rendersprites).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1216,9 +1216,9 @@ Requires trait(s): [`DisguiseInfo`](#disguiseinfo), [`RenderSpritesInfo`](#rende
 
 #### Rendered on the refinery when a voxel harvester is docking and undocking.
 
-Inherits from: [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
-Requires trait(s): [`BodyOrientationInfo`](#bodyorientationinfo), [`RenderSpritesInfo`](#renderspritesinfo).
+Requires trait(s): [`BodyOrientation`](#bodyorientation), [`RenderSprites`](#rendersprites).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1235,9 +1235,9 @@ Requires trait(s): [`BodyOrientationInfo`](#bodyorientationinfo), [`RenderSprite
 
 #### This actor has turret art with facings baked into the sprite.
 
-Inherits from: [`WithSpriteBodyInfo`](#withspritebodyinfo), [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`WithSpriteBody`](#withspritebody), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
-Requires trait(s): [`BodyOrientationInfo`](#bodyorientationinfo), [`RenderSpritesInfo`](#renderspritesinfo), [`TurretedInfo`](#turretedinfo).
+Requires trait(s): [`BodyOrientation`](#bodyorientation), [`RenderSprites`](#rendersprites), [`Turreted`](#turreted).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1255,9 +1255,9 @@ Requires trait(s): [`BodyOrientationInfo`](#bodyorientationinfo), [`RenderSprite
 
 ### WithGunboatBody
 
-Inherits from: [`WithSpriteBodyInfo`](#withspritebodyinfo), [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`WithSpriteBody`](#withspritebody), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
-Requires trait(s): [`BodyOrientationInfo`](#bodyorientationinfo), [`RenderSpritesInfo`](#renderspritesinfo), [`TurretedInfo`](#turretedinfo).
+Requires trait(s): [`BodyOrientation`](#bodyorientation), [`RenderSprites`](#rendersprites), [`Turreted`](#turreted).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1279,9 +1279,9 @@ Requires trait(s): [`BodyOrientationInfo`](#bodyorientationinfo), [`RenderSprite
 
 ### WithHarvesterSpriteBody
 
-Inherits from: [`WithFacingSpriteBodyInfo`](#withfacingspritebodyinfo), [`WithSpriteBodyInfo`](#withspritebodyinfo), [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`WithFacingSpriteBody`](#withfacingspritebody), [`WithSpriteBody`](#withspritebody), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
-Requires trait(s): [`BodyOrientationInfo`](#bodyorientationinfo), [`HarvesterInfo`](#harvesterinfo), [`RenderSpritesInfo`](#renderspritesinfo).
+Requires trait(s): [`BodyOrientation`](#bodyorientation), [`Harvester`](#harvester), [`RenderSprites`](#rendersprites).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1299,9 +1299,9 @@ Requires trait(s): [`BodyOrientationInfo`](#bodyorientationinfo), [`HarvesterInf
 
 ### WithLandingCraftAnimation
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
-Requires trait(s): [`CargoInfo`](#cargoinfo), [`WithSpriteBodyInfo`](#withspritebodyinfo).
+Requires trait(s): [`Cargo`](#cargo), [`WithSpriteBody`](#withspritebody).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1315,9 +1315,9 @@ Requires trait(s): [`CargoInfo`](#cargoinfo), [`WithSpriteBodyInfo`](#withsprite
 
 ### WithSplitAttackPaletteInfantryBody
 
-Inherits from: [`WithInfantryBodyInfo`](#withinfantrybodyinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`WithInfantryBody`](#withinfantrybody), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
-Requires trait(s): [`RenderSpritesInfo`](#renderspritesinfo).
+Requires trait(s): [`RenderSprites`](#rendersprites).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1340,9 +1340,9 @@ Requires trait(s): [`RenderSpritesInfo`](#renderspritesinfo).
 
 #### This actor displays a charge-up animation before firing.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
-Requires trait(s): [`RenderSpritesInfo`](#renderspritesinfo), [`WithSpriteBodyInfo`](#withspritebodyinfo).
+Requires trait(s): [`RenderSprites`](#rendersprites), [`WithSpriteBody`](#withspritebody).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1355,9 +1355,9 @@ Requires trait(s): [`RenderSpritesInfo`](#renderspritesinfo), [`WithSpriteBodyIn
 
 #### Rendered together with AttackCharge.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
-Requires trait(s): [`RenderSpritesInfo`](#renderspritesinfo).
+Requires trait(s): [`RenderSprites`](#rendersprites).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1369,9 +1369,9 @@ Requires trait(s): [`RenderSpritesInfo`](#renderspritesinfo).
 
 ### WithVoxelUnloadBody
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
-Requires trait(s): [`RenderVoxelsInfo`](#rendervoxelsinfo).
+Requires trait(s): [`RenderVoxels`](#rendervoxels).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1383,9 +1383,9 @@ Requires trait(s): [`RenderVoxelsInfo`](#rendervoxelsinfo).
 
 ### WithVoxelWalkerBody
 
-Inherits from: [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
-Requires trait(s): [`RenderVoxelsInfo`](#rendervoxelsinfo).
+Requires trait(s): [`RenderVoxels`](#rendervoxels).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1403,7 +1403,7 @@ Requires trait(s): [`RenderVoxelsInfo`](#rendervoxelsinfo).
 
 #### Enables commands triggered by typing them into the chatbox. Attach this to the world actor.
 
-Inherits from: [`TraitInfo`1`](#traitinfo`1), [`TraitInfo`](#traitinfo).
+Inherits from: [`TraitInfo`1`](#traitinfo`1), [`Trait`](#trait).
 
 
 #
@@ -1412,7 +1412,7 @@ Inherits from: [`TraitInfo`1`](#traitinfo`1), [`TraitInfo`](#traitinfo).
 
 #### Enables visualization commands via the chatbox. Attach this to the world actor.
 
-Inherits from: [`TraitInfo`1`](#traitinfo`1), [`TraitInfo`](#traitinfo).
+Inherits from: [`TraitInfo`1`](#traitinfo`1), [`Trait`](#trait).
 
 
 #
@@ -1421,7 +1421,7 @@ Inherits from: [`TraitInfo`1`](#traitinfo`1), [`TraitInfo`](#traitinfo).
 
 #### Enables developer cheats via the chatbox. Attach this to the world actor.
 
-Inherits from: [`TraitInfo`1`](#traitinfo`1), [`TraitInfo`](#traitinfo).
+Inherits from: [`TraitInfo`1`](#traitinfo`1), [`Trait`](#trait).
 
 
 #
@@ -1430,7 +1430,7 @@ Inherits from: [`TraitInfo`1`](#traitinfo`1), [`TraitInfo`](#traitinfo).
 
 #### Shows a list of available commands in the chatbox. Attach this to the world actor.
 
-Inherits from: [`TraitInfo`1`](#traitinfo`1), [`TraitInfo`](#traitinfo).
+Inherits from: [`TraitInfo`1`](#traitinfo`1), [`Trait`](#trait).
 
 
 #
@@ -1439,7 +1439,7 @@ Inherits from: [`TraitInfo`1`](#traitinfo`1), [`TraitInfo`](#traitinfo).
 
 #### Allows the player to pause or surrender the game via the chatbox. Attach this to the world actor.
 
-Inherits from: [`TraitInfo`1`](#traitinfo`1), [`TraitInfo`](#traitinfo).
+Inherits from: [`TraitInfo`1`](#traitinfo`1), [`Trait`](#trait).
 
 
 #
@@ -1450,9 +1450,9 @@ Inherits from: [`TraitInfo`1`](#traitinfo`1), [`TraitInfo`](#traitinfo).
 
 #### Part of the new Lua API.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
-Requires trait(s): [`SpawnMapActorsInfo`](#spawnmapactorsinfo).
+Requires trait(s): [`SpawnMapActors`](#spawnmapactors).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1464,7 +1464,7 @@ Requires trait(s): [`SpawnMapActorsInfo`](#spawnmapactorsinfo).
 
 #### Allows map scripts to attach triggers to this actor via the Triggers global.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 
 #
@@ -1475,7 +1475,7 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 #### Tag trait for actors with `DeliversCash`.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1489,9 +1489,9 @@ Inherits from: [`TraitInfo`](#traitinfo).
 
 #### Tag trait for actors with `DeliversExperience`.
 
-Inherits from: [`TraitInfo`](#traitinfo).
+Inherits from: [`Trait`](#trait).
 
-Requires trait(s): [`GainsExperienceInfo`](#gainsexperienceinfo).
+Requires trait(s): [`GainsExperience`](#gainsexperience).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1504,7 +1504,7 @@ Requires trait(s): [`GainsExperienceInfo`](#gainsexperienceinfo).
 
 #### An actor with this trait indicates a valid spawn point for actors of ActorSpawnManager.
 
-Inherits from: [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1515,7 +1515,7 @@ Inherits from: [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#t
 
 ### Aircraft
 
-Inherits from: [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1572,9 +1572,9 @@ Inherits from: [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), 
 
 ### AttackAircraft
 
-Inherits from: [`AttackFollowInfo`](#attackfollowinfo), [`AttackBaseInfo`](#attackbaseinfo), [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`AttackFollow`](#attackfollow), [`AttackBase`](#attackbase), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
-Requires trait(s): [`AircraftInfo`](#aircraftinfo).
+Requires trait(s): [`Aircraft`](#aircraft).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1601,7 +1601,7 @@ Requires trait(s): [`AircraftInfo`](#aircraftinfo).
 
 ### AttackBomber
 
-Inherits from: [`AttackBaseInfo`](#attackbaseinfo), [`PausableConditionalTraitInfo`](#pausableconditionaltraitinfo), [`ConditionalTraitInfo`](#conditionaltraitinfo), [`TraitInfo`](#traitinfo).
+Inherits from: [`AttackBase`](#attackbase), [`PausableConditionalTrait`](#pausableconditionaltrait), [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -1617,41 +1617,5 @@ Inherits from: [`AttackBaseInfo`](#attackbaseinfo), [`PausableConditionalTraitIn
 | FacingTolerance | 512 | 1D World Angle |  | Tolerance for attack angle. Range [0, 512], 512 covers 360 degrees. |
 | PauseOnCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to pause this trait. |
 | RequiresCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to enable this trait. |
-
-#
-
-### FallsToEarth
-
-#### Causes aircraft husks that are spawned in the air to crash to the ground.
-
-Inherits from: [`TraitInfo`](#traitinfo).
-
-Requires trait(s): [`AircraftInfo`](#aircraftinfo).
-
-| Property | Default Value | Type | Attributes | Description |
-| -------- | ------------- | ---- | ---------- | ----------- |
-| Explosion | UnitExplode | String | WeaponReference | Explosion weapon that triggers when hitting ground. |
-| MaximumSpinSpeed |  | 1D World Angle (optional) |  | Limit the maximum spin (in angle units per tick) that can be achieved while crashing. 0 disables spinning. Leave undefined for no limit. |
-| Moves | False | Boolean |  | Does the aircraft (husk) move forward at aircraft speed? |
-| Velocity | 0c43 | 1D World Distance |  | Velocity (per tick) at which aircraft falls to ground. |
-
-#
-
-### AmmoPool
-
-#### Actor has a limited amount of ammo, after using it all the actor must reload in some way.
-
-Inherits from: [`TraitInfo`](#traitinfo).
-
-| Property | Default Value | Type | Attributes | Description |
-| -------- | ------------- | ---- | ---------- | ----------- |
-| Name | primary | String |  | Name of this ammo pool, used to link reload traits to this pool. |
-| Armaments | primary, secondary | Collection of String |  | Name(s) of armament(s) that use this pool. |
-| Ammo | 1 | Integer |  | How much ammo does this pool contain when fully loaded. |
-| InitialAmmo | -1 | Integer |  | Initial ammo the actor is created with. Defaults to Ammo. |
-| ReloadCount | 1 | Integer |  | How much ammo is reloaded after a certain period. |
-| RearmSound |  | String |  | Sound to play for each reloaded ammo magazine. |
-| ReloadDelay | 50 | Integer |  | Time to reload per ReloadCount on airfield etc. |
-| AmmoCondition |  | String | GrantedConditionReference | The condition to grant to self for each ammo point in this pool. |
 
 #
