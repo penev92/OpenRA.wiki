@@ -1,11 +1,10 @@
-This documentation is aimed at modders and has been automatically generated for version `{version}` of OpenRA. Please do not edit it directly, but instead add new `[Desc("String")]` tags to the source code.
+This documentation is aimed at modders and has been automatically generated for version `release-20210321` of OpenRA. Please do not edit it directly, but instead add new `[Desc("String")]` tags to the source code.
 
 Listed below are a template for weapon definitions as well as its contained types (warheads and projectiles) with default values and developer commentary:
 
 ## OpenRA.GameRules
 
 ### Weapon
-#### 
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -32,7 +31,6 @@ Listed below are a template for weapon definitions as well as its contained type
 ## OpenRA.Mods.Cnc.Projectiles
 
 ### TeslaZap
-#### 
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -51,7 +49,6 @@ Listed below are a template for weapon definitions as well as its contained type
 ## OpenRA.Mods.Common.Projectiles
 
 ### AreaBeam
-#### 
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -75,7 +72,6 @@ Listed below are a template for weapon definitions as well as its contained type
 #
 
 ### Bullet
-#### 
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -113,7 +109,6 @@ Listed below are a template for weapon definitions as well as its contained type
 #
 
 ### GravityBomb
-#### 
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -130,6 +125,7 @@ Listed below are a template for weapon definitions as well as its contained type
 #
 
 ### InstantHit
+
 #### Simple, invisible, usually direct-on-target projectile.
 
 | Property | Default Value | Type | Attributes | Description |
@@ -143,6 +139,7 @@ Listed below are a template for weapon definitions as well as its contained type
 #
 
 ### LaserZap
+
 #### Not a sprite, but an engine effect.
 
 | Property | Default Value | Type | Attributes | Description |
@@ -175,7 +172,6 @@ Listed below are a template for weapon definitions as well as its contained type
 #
 
 ### Missile
-#### 
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -228,6 +224,7 @@ Listed below are a template for weapon definitions as well as its contained type
 #
 
 ### Railgun
+
 #### Laser effect with helix coiling around.
 
 | Property | Default Value | Type | Attributes | Description |
@@ -261,9 +258,10 @@ Listed below are a template for weapon definitions as well as its contained type
 ## OpenRA.Mods.Common.Warheads
 
 ### ChangeOwnerWarhead
-#### Interacts with the TemporaryOwnerManager trait.
-Inherits from: [`Warhead`](#warhead).
 
+#### Interacts with the TemporaryOwnerManager trait.
+
+Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -280,9 +278,8 @@ Inherits from: [`Warhead`](#warhead).
 #
 
 ### CreateEffectWarhead
-#### 
-Inherits from: [`Warhead`](#warhead).
 
+Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -306,9 +303,8 @@ Inherits from: [`Warhead`](#warhead).
 #
 
 ### CreateResourceWarhead
-#### 
-Inherits from: [`Warhead`](#warhead).
 
+Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -325,9 +321,8 @@ Inherits from: [`Warhead`](#warhead).
 #
 
 ### DestroyResourceWarhead
-#### 
-Inherits from: [`Warhead`](#warhead).
 
+Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -345,9 +340,8 @@ Inherits from: [`Warhead`](#warhead).
 #
 
 ### FireClusterWarhead
-#### 
-Inherits from: [`Warhead`](#warhead).
 
+Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -366,9 +360,10 @@ Inherits from: [`Warhead`](#warhead).
 #
 
 ### FlashPaletteEffectWarhead
-#### Used to trigger a FlashPaletteEffect trait on the world actor.
-Inherits from: [`Warhead`](#warhead).
 
+#### Used to trigger a FlashPaletteEffect trait on the world actor.
+
+Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -385,9 +380,8 @@ Inherits from: [`Warhead`](#warhead).
 #
 
 ### GrantExternalConditionWarhead
-#### 
-Inherits from: [`Warhead`](#warhead).
 
+Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -405,16 +399,15 @@ Inherits from: [`Warhead`](#warhead).
 #
 
 ### HealthPercentageDamageWarhead
-#### 
-Inherits from: [`TargetDamageWarhead`](#targetdamagewarhead), [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
 
+Inherits from: [`TargetDamageWarhead`](#targetdamagewarhead), [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Spread | 0c0 | 1D World Distance |  | Damage will be applied to actors in this area. A value of zero means only targeted actor will be damaged. |
 | Damage | 0 | Integer |  | How much (raw) damage to deal. |
 | DamageTypes |  | Collection of DamageType |  | Types of damage that this warhead causes. Leave empty for no damage types. |
-| Versus |  | Dictionary with Key: String, Value Integer |  | Damage percentage versus each armor type. |
+| Versus |  | Dictionary with Key: String, Value: Integer |  | Damage percentage versus each armor type. |
 | ValidTargets | Ground, Water | Collection of TargetableType |  | What types of targets are affected. |
 | InvalidTargets |  | Collection of TargetableType |  | What types of targets are unaffected. Overrules ValidTargets. |
 | ValidRelationships | Enemy, Neutral, Ally | PlayerRelationship |  | What player relationships are affected. |
@@ -426,9 +419,8 @@ Inherits from: [`TargetDamageWarhead`](#targetdamagewarhead), [`DamageWarhead`](
 #
 
 ### LeaveSmudgeWarhead
-#### 
-Inherits from: [`Warhead`](#warhead).
 
+Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -446,9 +438,10 @@ Inherits from: [`Warhead`](#warhead).
 #
 
 ### ShakeScreenWarhead
-#### Makes the screen shake.
-Inherits from: [`Warhead`](#warhead).
 
+#### Makes the screen shake.
+
+Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -466,9 +459,8 @@ Inherits from: [`Warhead`](#warhead).
 #
 
 ### SpreadDamageWarhead
-#### 
-Inherits from: [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
 
+Inherits from: [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -478,7 +470,7 @@ Inherits from: [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
 | DamageCalculationType | HitShape | DamageCalculationType |  | Controls the way damage is calculated. Possible values are 'HitShape', 'ClosestTargetablePosition' and 'CenterPosition'. |
 | Damage | 0 | Integer |  | How much (raw) damage to deal. |
 | DamageTypes |  | Collection of DamageType |  | Types of damage that this warhead causes. Leave empty for no damage types. |
-| Versus |  | Dictionary with Key: String, Value Integer |  | Damage percentage versus each armor type. |
+| Versus |  | Dictionary with Key: String, Value: Integer |  | Damage percentage versus each armor type. |
 | ValidTargets | Ground, Water | Collection of TargetableType |  | What types of targets are affected. |
 | InvalidTargets |  | Collection of TargetableType |  | What types of targets are unaffected. Overrules ValidTargets. |
 | ValidRelationships | Enemy, Neutral, Ally | PlayerRelationship |  | What player relationships are affected. |
@@ -490,16 +482,15 @@ Inherits from: [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
 #
 
 ### TargetDamageWarhead
-#### 
-Inherits from: [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
 
+Inherits from: [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Spread | 0c0 | 1D World Distance |  | Damage will be applied to actors in this area. A value of zero means only targeted actor will be damaged. |
 | Damage | 0 | Integer |  | How much (raw) damage to deal. |
 | DamageTypes |  | Collection of DamageType |  | Types of damage that this warhead causes. Leave empty for no damage types. |
-| Versus |  | Dictionary with Key: String, Value Integer |  | Damage percentage versus each armor type. |
+| Versus |  | Dictionary with Key: String, Value: Integer |  | Damage percentage versus each armor type. |
 | ValidTargets | Ground, Water | Collection of TargetableType |  | What types of targets are affected. |
 | InvalidTargets |  | Collection of TargetableType |  | What types of targets are unaffected. Overrules ValidTargets. |
 | ValidRelationships | Enemy, Neutral, Ally | PlayerRelationship |  | What player relationships are affected. |
@@ -513,9 +504,10 @@ Inherits from: [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
 ## OpenRA.Mods.D2k.Warheads
 
 ### DamagesConcreteWarhead
-#### Interacts with the BuildableTerrainLayer trait.
-Inherits from: [`Warhead`](#warhead).
 
+#### Interacts with the BuildableTerrainLayer trait.
+
+Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
