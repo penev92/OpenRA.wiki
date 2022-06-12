@@ -1,4 +1,4 @@
-This documentation is aimed at modders and has been automatically generated for version `release-20210321` of OpenRA. Please do not edit it directly, but instead add new `[Desc("String")]` tags to the source code.
+This documentation is aimed at modders and has been automatically generated for version `dev-20220612` of OpenRA. Please do not edit it directly, but instead add new `[Desc("String")]` tags to the source code.
 
 Listed below are a template for weapon definitions as well as its contained types (warheads and projectiles) with default values and developer commentary:
 
