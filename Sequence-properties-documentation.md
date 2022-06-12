@@ -1,6 +1,6 @@
 This documentation is aimed at modders and has been automatically generated for version `dev-20220612` of OpenRA. Please do not edit it directly, but instead add new `[Desc("String")]` tags to the source code.
 
-Listed below are all sprite sequence types with their properties and their default values plus developer commentary:
+Listed below are all sprite sequence types with their properties and their default values plus developer commentary and related enums (at the bottom):
 
 ## OpenRA.Mods.Cnc.Graphics
 
@@ -30,7 +30,7 @@ Inherits from: [`DefaultSpriteSequence`](#defaultspritesequence).
 | FlipX | False | Boolean | Mirror on the X axis. |
 | FlipY | False | Boolean | Mirror on the Y axis. |
 | Offset | 0,0,0 | float3 | Change the position in-game on X, Y, Z. |
-| BlendMode | Alpha | BlendMode | Apply an OpenGL/Photoshop inspired blend mode. Available modes are: None, Alpha, Additive, Subtractive, Multiply, Multiplicative, DoubleMultiplicative, LowAdditive, Screen, Translucent. |
+| BlendMode | Alpha | [`BlendMode`](#blendmode) | Apply an OpenGL/Photoshop inspired blend mode. Available modes are: None, Alpha, Additive, Subtractive, Multiply, Multiplicative, DoubleMultiplicative, LowAdditive, Screen, Translucent. |
 | Combine | None | Object | Allows to append multiple sequence definitions which are indented below this node like when offsets differ per frame or a sequence is spread across individual files. |
 | Alpha | None | Collection of Real Number | Sets transparency - use one value to set for all frames or provide a value for each frame. |
 | AlphaFade | False | Boolean | Plays a fade out effect. |
@@ -71,7 +71,7 @@ Inherits from: [`ClassicSpriteSequence`](#classicspritesequence), [`DefaultSprit
 | FlipX | False | Boolean | Mirror on the X axis. |
 | FlipY | False | Boolean | Mirror on the Y axis. |
 | Offset | 0,0,0 | float3 | Change the position in-game on X, Y, Z. |
-| BlendMode | Alpha | BlendMode | Apply an OpenGL/Photoshop inspired blend mode. Available modes are: None, Alpha, Additive, Subtractive, Multiply, Multiplicative, DoubleMultiplicative, LowAdditive, Screen, Translucent. |
+| BlendMode | Alpha | [`BlendMode`](#blendmode) | Apply an OpenGL/Photoshop inspired blend mode. Available modes are: None, Alpha, Additive, Subtractive, Multiply, Multiplicative, DoubleMultiplicative, LowAdditive, Screen, Translucent. |
 | Combine | None | Object | Allows to append multiple sequence definitions which are indented below this node like when offsets differ per frame or a sequence is spread across individual files. |
 | Alpha | None | Collection of Real Number | Sets transparency - use one value to set for all frames or provide a value for each frame. |
 | AlphaFade | False | Boolean | Plays a fade out effect. |
@@ -107,7 +107,7 @@ Inherits from: [`ClassicSpriteSequence`](#classicspritesequence), [`DefaultSprit
 | FlipX | False | Boolean | Mirror on the X axis. |
 | FlipY | False | Boolean | Mirror on the Y axis. |
 | Offset | 0,0,0 | float3 | Change the position in-game on X, Y, Z. |
-| BlendMode | Alpha | BlendMode | Apply an OpenGL/Photoshop inspired blend mode. Available modes are: None, Alpha, Additive, Subtractive, Multiply, Multiplicative, DoubleMultiplicative, LowAdditive, Screen, Translucent. |
+| BlendMode | Alpha | [`BlendMode`](#blendmode) | Apply an OpenGL/Photoshop inspired blend mode. Available modes are: None, Alpha, Additive, Subtractive, Multiply, Multiplicative, DoubleMultiplicative, LowAdditive, Screen, Translucent. |
 | Combine | None | Object | Allows to append multiple sequence definitions which are indented below this node like when offsets differ per frame or a sequence is spread across individual files. |
 | Alpha | None | Collection of Real Number | Sets transparency - use one value to set for all frames or provide a value for each frame. |
 | AlphaFade | False | Boolean | Plays a fade out effect. |
@@ -147,7 +147,7 @@ Inherits from: [`DefaultSpriteSequence`](#defaultspritesequence).
 | FlipX | False | Boolean | Mirror on the X axis. |
 | FlipY | False | Boolean | Mirror on the Y axis. |
 | Offset | 0,0,0 | float3 | Change the position in-game on X, Y, Z. |
-| BlendMode | Alpha | BlendMode | Apply an OpenGL/Photoshop inspired blend mode. Available modes are: None, Alpha, Additive, Subtractive, Multiply, Multiplicative, DoubleMultiplicative, LowAdditive, Screen, Translucent. |
+| BlendMode | Alpha | [`BlendMode`](#blendmode) | Apply an OpenGL/Photoshop inspired blend mode. Available modes are: None, Alpha, Additive, Subtractive, Multiply, Multiplicative, DoubleMultiplicative, LowAdditive, Screen, Translucent. |
 | Combine | None | Object | Allows to append multiple sequence definitions which are indented below this node like when offsets differ per frame or a sequence is spread across individual files. |
 | Alpha | None | Collection of Real Number | Sets transparency - use one value to set for all frames or provide a value for each frame. |
 | AlphaFade | False | Boolean | Plays a fade out effect. |
@@ -155,6 +155,16 @@ Inherits from: [`DefaultSpriteSequence`](#defaultspritesequence).
 | DepthSpriteFrame | 0 | Integer | Frame index containing the depth data. |
 | DepthSpriteOffset | 0,0 | 2D Real Number |  |
 | EmbeddedPalette | None | String | Use the palette embedded in the defined sprite. (Note: The name given here is actually irrelevant) |
+
+#
+
+
+#
+# Related enums:
+
+
+#### BlendMode
+{ None: 0, Alpha: 1, Additive: 2, Subtractive: 3, Multiply: 4, Multiplicative: 5, DoubleMultiplicative: 6, LowAdditive: 7, Screen: 8, Translucent: 9 }
 
 #
 
