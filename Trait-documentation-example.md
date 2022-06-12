@@ -1,4 +1,4 @@
-This documentation is aimed at modders and has been automatically generated for version `release-20210321` of OpenRA. Please do not edit it directly, but instead add new `[Desc("String")]` tags to the source code.
+This documentation is aimed at modders and has been automatically generated for version `dev-20220612` of OpenRA. Please do not edit it directly, but instead add new `[Desc("String")]` tags to the source code.
 
 Listed below are all traits with their properties and their default values plus developer commentary:
 
@@ -377,7 +377,9 @@ Inherits from: [`Trait`](#trait).
 | Minimum | -1 | Integer |  | Amount of guaranteed funds to claim when the victim does not have enough resources. When negative, the production price of the infiltrating actor will be used instead. |
 | Maximum | 2147483647 | Integer |  | Maximum amount of funds which will be stolen. |
 | InfiltratedNotification |  | String | NotificationReference(Speech) | Sound the victim will hear when they get robbed. |
+| InfiltratedTextNotification |  | String |  | Text notification the victim will see when they get robbed. |
 | InfiltrationNotification |  | String | NotificationReference(Speech) | Sound the perpetrator will hear after successful infiltration. |
+| InfiltrationTextNotification |  | String |  | Text notification the perpetrator will see after successful infiltration. |
 | ShowTicks | True | Boolean |  | Whether to show the cash tick indicators rising from the actor. |
 
 #
@@ -417,7 +419,9 @@ Inherits from: [`Trait`](#trait).
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Types |  | Collection of TargetableType |  | The `TargetTypes` from `Targetable` that are allowed to enter. |
 | InfiltratedNotification |  | String | NotificationReference(Speech) | Sound the victim will hear when they get sabotaged. |
+| InfiltratedTextNotification |  | String |  | Text notification the victim will see when they get sabotaged. |
 | InfiltrationNotification |  | String | NotificationReference(Speech) | Sound the perpetrator will hear after successful infiltration. |
+| InfiltrationTextNotification |  | String |  | Text notification the perpetrator will see after successful infiltration. |
 
 #
 
@@ -430,7 +434,9 @@ Inherits from: [`Trait`](#trait).
 | Types |  | Collection of TargetableType |  | The `TargetTypes` from `Targetable` that are allowed to enter. |
 | Duration | 500 | Integer |  | Measured in ticks. |
 | InfiltratedNotification |  | String | NotificationReference(Speech) | Sound the victim will hear when they get sabotaged. |
+| InfiltratedTextNotification |  | String |  | Text notification the victim will see when they get sabotaged. |
 | InfiltrationNotification |  | String | NotificationReference(Speech) | Sound the perpetrator will hear after successful infiltration. |
+| InfiltrationTextNotification |  | String |  | Text notification the perpetrator will see after successful infiltration. |
 
 #
 
@@ -443,7 +449,9 @@ Inherits from: [`Trait`](#trait).
 | Proxy |  | String | ActorReference(None), Require |  |
 | Types |  | Collection of TargetableType |  | The `TargetTypes` from `Targetable` that are allowed to enter. |
 | InfiltratedNotification |  | String | NotificationReference(Speech) | Sound the victim will hear when technology gets stolen. |
+| InfiltratedTextNotification |  | String |  | Text notification the victim will see when technology gets stolen. |
 | InfiltrationNotification |  | String | NotificationReference(Speech) | Sound the perpetrator will hear after successful infiltration. |
+| InfiltrationTextNotification |  | String |  | Text notification the perpetrator will see after successful infiltration. |
 
 #
 
@@ -454,8 +462,10 @@ Inherits from: [`Trait`](#trait).
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Types |  | Collection of TargetableType |  | The `TargetTypes` from `Targetable` that are allowed to enter. |
-| InfiltratedNotification |  | String | NotificationReference(Speech) | Sound the victim will hear when technology gets stolen. |
+| InfiltratedNotification |  | String | NotificationReference(Speech) | Sound the victim will hear when they get sabotaged. |
+| InfiltratedTextNotification |  | String |  | Text notification the victim will see when they get sabotaged. |
 | InfiltrationNotification |  | String | NotificationReference(Speech) | Sound the perpetrator will hear after successful infiltration. |
+| InfiltrationTextNotification |  | String |  | Text notification the perpetrator will see after successful infiltration. |
 
 #
 
@@ -486,6 +496,7 @@ Inherits from: [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 | ValidRelationships | Enemy, Neutral | PlayerRelationship |  | Player relationships the owner of the infiltration target needs. |
 | EnterBehaviour | Dispose | EnterBehaviour |  | Behaviour when entering the target. Possible values are Exit, Suicide, Dispose. |
 | Notification |  | String | NotificationReference(Speech) | Notification to play when a target is infiltrated. |
+| TextNotification |  | String |  | Text notification to display when a target is infiltrated. |
 | PlayerExperience | 0 | Integer |  | Experience to grant to the infiltrating player. |
 | EnterCursor | enter | String | CursorReference(0) | Cursor to display when able to infiltrate the target actor. |
 | RequiresCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to enable this trait. |
@@ -672,18 +683,25 @@ Requires trait(s): [`AttackBase`](#attackbase).
 | Prerequisites |  | Collection of String |  |  |
 | DetectedSound |  | String |  |  |
 | DetectedSpeechNotification |  | String | NotificationReference(Speech) |  |
+| DetectedTextNotification |  | String |  |  |
 | BeginChargeSound |  | String |  |  |
 | BeginChargeSpeechNotification |  | String | NotificationReference(Speech) |  |
+| BeginChargeTextNotification |  | String |  |  |
 | EndChargeSound |  | String |  |  |
 | EndChargeSpeechNotification |  | String | NotificationReference(Speech) |  |
+| EndChargeTextNotification |  | String |  |  |
 | SelectTargetSound |  | String |  |  |
 | SelectTargetSpeechNotification |  | String | NotificationReference(Speech) |  |
+| SelectTargetTextNotification |  | String |  |  |
 | InsufficientPowerSound |  | String |  |  |
 | InsufficientPowerSpeechNotification |  | String | NotificationReference(Speech) |  |
+| InsufficientPowerTextNotification |  | String |  |  |
 | LaunchSound |  | String |  |  |
 | LaunchSpeechNotification |  | String | NotificationReference(Speech) |  |
+| LaunchTextNotification |  | String |  |  |
 | IncomingSound |  | String |  |  |
 | IncomingSpeechNotification |  | String | NotificationReference(Speech) |  |
+| IncomingTextNotification |  | String |  |  |
 | DisplayTimerRelationships | None | PlayerRelationship |  | Defines to which players the timer is shown. |
 | DisplayBeacon | False | Boolean |  | Beacons are only supported on the Airstrike, Paratroopers, and Nuke powers |
 | BeaconPaletteIsPlayerPalette | True | Boolean |  |  |
@@ -736,18 +754,25 @@ Inherits from: [`SupportPower`](#supportpower), [`PausableConditionalTrait`](#pa
 | Prerequisites |  | Collection of String |  |  |
 | DetectedSound |  | String |  |  |
 | DetectedSpeechNotification |  | String | NotificationReference(Speech) |  |
+| DetectedTextNotification |  | String |  |  |
 | BeginChargeSound |  | String |  |  |
 | BeginChargeSpeechNotification |  | String | NotificationReference(Speech) |  |
+| BeginChargeTextNotification |  | String |  |  |
 | EndChargeSound |  | String |  |  |
 | EndChargeSpeechNotification |  | String | NotificationReference(Speech) |  |
+| EndChargeTextNotification |  | String |  |  |
 | SelectTargetSound |  | String |  |  |
 | SelectTargetSpeechNotification |  | String | NotificationReference(Speech) |  |
+| SelectTargetTextNotification |  | String |  |  |
 | InsufficientPowerSound |  | String |  |  |
 | InsufficientPowerSpeechNotification |  | String | NotificationReference(Speech) |  |
+| InsufficientPowerTextNotification |  | String |  |  |
 | LaunchSound |  | String |  |  |
 | LaunchSpeechNotification |  | String | NotificationReference(Speech) |  |
+| LaunchTextNotification |  | String |  |  |
 | IncomingSound |  | String |  |  |
 | IncomingSpeechNotification |  | String | NotificationReference(Speech) |  |
+| IncomingTextNotification |  | String |  |  |
 | DisplayTimerRelationships | None | PlayerRelationship |  | Defines to which players the timer is shown. |
 | DisplayBeacon | False | Boolean |  | Beacons are only supported on the Airstrike, Paratroopers, and Nuke powers |
 | BeaconPaletteIsPlayerPalette | True | Boolean |  |  |
@@ -799,18 +824,25 @@ Inherits from: [`SupportPower`](#supportpower), [`PausableConditionalTrait`](#pa
 | Prerequisites |  | Collection of String |  |  |
 | DetectedSound |  | String |  |  |
 | DetectedSpeechNotification |  | String | NotificationReference(Speech) |  |
+| DetectedTextNotification |  | String |  |  |
 | BeginChargeSound |  | String |  |  |
 | BeginChargeSpeechNotification |  | String | NotificationReference(Speech) |  |
+| BeginChargeTextNotification |  | String |  |  |
 | EndChargeSound |  | String |  |  |
 | EndChargeSpeechNotification |  | String | NotificationReference(Speech) |  |
+| EndChargeTextNotification |  | String |  |  |
 | SelectTargetSound |  | String |  |  |
 | SelectTargetSpeechNotification |  | String | NotificationReference(Speech) |  |
+| SelectTargetTextNotification |  | String |  |  |
 | InsufficientPowerSound |  | String |  |  |
 | InsufficientPowerSpeechNotification |  | String | NotificationReference(Speech) |  |
+| InsufficientPowerTextNotification |  | String |  |  |
 | LaunchSound |  | String |  |  |
 | LaunchSpeechNotification |  | String | NotificationReference(Speech) |  |
+| LaunchTextNotification |  | String |  |  |
 | IncomingSound |  | String |  |  |
 | IncomingSpeechNotification |  | String | NotificationReference(Speech) |  |
+| IncomingTextNotification |  | String |  |  |
 | DisplayTimerRelationships | None | PlayerRelationship |  | Defines to which players the timer is shown. |
 | DisplayBeacon | False | Boolean |  | Beacons are only supported on the Airstrike, Paratroopers, and Nuke powers |
 | BeaconPaletteIsPlayerPalette | True | Boolean |  |  |
@@ -863,18 +895,25 @@ Inherits from: [`SupportPower`](#supportpower), [`PausableConditionalTrait`](#pa
 | Prerequisites |  | Collection of String |  |  |
 | DetectedSound |  | String |  |  |
 | DetectedSpeechNotification |  | String | NotificationReference(Speech) |  |
+| DetectedTextNotification |  | String |  |  |
 | BeginChargeSound |  | String |  |  |
 | BeginChargeSpeechNotification |  | String | NotificationReference(Speech) |  |
+| BeginChargeTextNotification |  | String |  |  |
 | EndChargeSound |  | String |  |  |
 | EndChargeSpeechNotification |  | String | NotificationReference(Speech) |  |
+| EndChargeTextNotification |  | String |  |  |
 | SelectTargetSound |  | String |  |  |
 | SelectTargetSpeechNotification |  | String | NotificationReference(Speech) |  |
+| SelectTargetTextNotification |  | String |  |  |
 | InsufficientPowerSound |  | String |  |  |
 | InsufficientPowerSpeechNotification |  | String | NotificationReference(Speech) |  |
+| InsufficientPowerTextNotification |  | String |  |  |
 | LaunchSound |  | String |  |  |
 | LaunchSpeechNotification |  | String | NotificationReference(Speech) |  |
+| LaunchTextNotification |  | String |  |  |
 | IncomingSound |  | String |  |  |
 | IncomingSpeechNotification |  | String | NotificationReference(Speech) |  |
+| IncomingTextNotification |  | String |  |  |
 | DisplayTimerRelationships | None | PlayerRelationship |  | Defines to which players the timer is shown. |
 | DisplayBeacon | False | Boolean |  | Beacons are only supported on the Airstrike, Paratroopers, and Nuke powers |
 | BeaconPaletteIsPlayerPalette | True | Boolean |  |  |
@@ -921,18 +960,25 @@ Inherits from: [`SupportPower`](#supportpower), [`PausableConditionalTrait`](#pa
 | Prerequisites |  | Collection of String |  |  |
 | DetectedSound |  | String |  |  |
 | DetectedSpeechNotification |  | String | NotificationReference(Speech) |  |
+| DetectedTextNotification |  | String |  |  |
 | BeginChargeSound |  | String |  |  |
 | BeginChargeSpeechNotification |  | String | NotificationReference(Speech) |  |
+| BeginChargeTextNotification |  | String |  |  |
 | EndChargeSound |  | String |  |  |
 | EndChargeSpeechNotification |  | String | NotificationReference(Speech) |  |
+| EndChargeTextNotification |  | String |  |  |
 | SelectTargetSound |  | String |  |  |
 | SelectTargetSpeechNotification |  | String | NotificationReference(Speech) |  |
+| SelectTargetTextNotification |  | String |  |  |
 | InsufficientPowerSound |  | String |  |  |
 | InsufficientPowerSpeechNotification |  | String | NotificationReference(Speech) |  |
+| InsufficientPowerTextNotification |  | String |  |  |
 | LaunchSound |  | String |  |  |
 | LaunchSpeechNotification |  | String | NotificationReference(Speech) |  |
+| LaunchTextNotification |  | String |  |  |
 | IncomingSound |  | String |  |  |
 | IncomingSpeechNotification |  | String | NotificationReference(Speech) |  |
+| IncomingTextNotification |  | String |  |  |
 | DisplayTimerRelationships | None | PlayerRelationship |  | Defines to which players the timer is shown. |
 | DisplayBeacon | False | Boolean |  | Beacons are only supported on the Airstrike, Paratroopers, and Nuke powers |
 | BeaconPaletteIsPlayerPalette | True | Boolean |  |  |
@@ -981,18 +1027,25 @@ Inherits from: [`SupportPower`](#supportpower), [`PausableConditionalTrait`](#pa
 | Prerequisites |  | Collection of String |  |  |
 | DetectedSound |  | String |  |  |
 | DetectedSpeechNotification |  | String | NotificationReference(Speech) |  |
+| DetectedTextNotification |  | String |  |  |
 | BeginChargeSound |  | String |  |  |
 | BeginChargeSpeechNotification |  | String | NotificationReference(Speech) |  |
+| BeginChargeTextNotification |  | String |  |  |
 | EndChargeSound |  | String |  |  |
 | EndChargeSpeechNotification |  | String | NotificationReference(Speech) |  |
+| EndChargeTextNotification |  | String |  |  |
 | SelectTargetSound |  | String |  |  |
 | SelectTargetSpeechNotification |  | String | NotificationReference(Speech) |  |
+| SelectTargetTextNotification |  | String |  |  |
 | InsufficientPowerSound |  | String |  |  |
 | InsufficientPowerSpeechNotification |  | String | NotificationReference(Speech) |  |
+| InsufficientPowerTextNotification |  | String |  |  |
 | LaunchSound |  | String |  |  |
 | LaunchSpeechNotification |  | String | NotificationReference(Speech) |  |
+| LaunchTextNotification |  | String |  |  |
 | IncomingSound |  | String |  |  |
 | IncomingSpeechNotification |  | String | NotificationReference(Speech) |  |
+| IncomingTextNotification |  | String |  |  |
 | DisplayTimerRelationships | None | PlayerRelationship |  | Defines to which players the timer is shown. |
 | DisplayBeacon | False | Boolean |  | Beacons are only supported on the Airstrike, Paratroopers, and Nuke powers |
 | BeaconPaletteIsPlayerPalette | True | Boolean |  |  |
@@ -1619,3 +1672,4 @@ Inherits from: [`AttackBase`](#attackbase), [`PausableConditionalTrait`](#pausab
 | RequiresCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to enable this trait. |
 
 #
+
