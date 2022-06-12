@@ -1,6 +1,6 @@
 This documentation is aimed at modders and has been automatically generated for version `dev-20220612` of OpenRA. Please do not edit it directly, but instead add new `[Desc("String")]` tags to the source code.
 
-Listed below are a template for weapon definitions as well as its contained types (warheads and projectiles) with default values and developer commentary:
+Listed below are a template for weapon definitions as well as its contained types (warheads and projectiles) with default values and developer commentary and related enums (at the bottom):
 
 ## OpenRA.GameRules
 
@@ -56,12 +56,12 @@ Listed below are a template for weapon definitions as well as its contained type
 | Duration | 10 | Integer |  | The maximum duration (in ticks) of each beam burst. |
 | DamageInterval | 3 | Integer |  | The number of ticks between the beam causing warhead impacts in its area of effect. |
 | Width | 0c512 | 1D World Distance |  | The width of the beam. |
-| Shape | Cylindrical | BeamRenderableShape |  | The shape of the beam.  Accepts values Cylindrical or Flat. |
+| Shape | Cylindrical | [`BeamRenderableShape`](#beamrenderableshape) |  | The shape of the beam.  Accepts values Cylindrical or Flat. |
 | BeyondTargetRange | 0c0 | 1D World Distance |  | How far beyond the target the projectile keeps on travelling. |
 | Falloff | 100, 100 | Collection of Integer |  | Damage modifier applied at each range step. |
 | Range | 0c0, 2097151c1023 | Collection of 1D World Distance |  | Ranges at which each Falloff step is defined. |
 | Inaccuracy | 0c0 | 1D World Distance |  | The maximum/constant/incremental inaccuracy used in conjunction with the InaccuracyType property. |
-| InaccuracyType | Maximum | InaccuracyType |  | Controls the way inaccuracy is calculated. Possible values are 'Maximum' - scale from 0 to max with range, 'PerCellIncrement' - scale from 0 with range and 'Absolute' - use set value regardless of range. |
+| InaccuracyType | Maximum | [`InaccuracyType`](#inaccuracytype) |  | Controls the way inaccuracy is calculated. Possible values are 'Maximum' - scale from 0 to max with range, 'PerCellIncrement' - scale from 0 with range and 'Absolute' - use set value regardless of range. |
 | Blockable | False | Boolean |  | Can this projectile be blocked when hitting actors with an IBlocksProjectiles trait. |
 | TrackTarget | False | Boolean |  | Does the beam follow the target. |
 | RenderBeam | True | Boolean |  | Should the beam be visually rendered? False = Beam is invisible. |
@@ -77,7 +77,7 @@ Listed below are a template for weapon definitions as well as its contained type
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Speed | 0c17 | Collection of 1D World Distance |  | Projectile speed in WDist / tick, two values indicate variable velocity. |
 | Inaccuracy | 0c0 | 1D World Distance |  | The maximum/constant/incremental inaccuracy used in conjunction with the InaccuracyType property. |
-| InaccuracyType | Maximum | InaccuracyType |  | Controls the way inaccuracy is calculated. Possible values are 'Maximum' - scale from 0 to max with range, 'PerCellIncrement' - scale from 0 with range and 'Absolute' - use set value regardless of range. |
+| InaccuracyType | Maximum | [`InaccuracyType`](#inaccuracytype) |  | Controls the way inaccuracy is calculated. Possible values are 'Maximum' - scale from 0 to max with range, 'PerCellIncrement' - scale from 0 with range and 'Absolute' - use set value regardless of range. |
 | Image |  | String |  | Image to display. |
 | Sequences | idle | Collection of String | SequenceReference(Image) | Loop a randomly chosen sequence of Image from this list while this projectile is moving. |
 | Palette | effect | String | PaletteReference(IsPlayerPalette) | The palette used to draw this projectile. |
@@ -97,7 +97,7 @@ Listed below are a template for weapon definitions as well as its contained type
 | BounceRangeModifier | 60 | Integer |  | Modify distance of each bounce by this percentage of previous distance. |
 | BounceSound |  | String |  | Sound to play when the projectile hits the ground, but not the target. |
 | InvalidBounceTerrain |  | Set of String |  | Terrain where the projectile explodes instead of bouncing. |
-| ValidBounceBlockerRelationships | Enemy, Neutral | PlayerRelationship |  | Trigger the explosion if the projectile touches an actor thats owner has these player relationships. |
+| ValidBounceBlockerRelationships | Enemy, Neutral | [`PlayerRelationship`](#playerrelationship) |  | Trigger the explosion if the projectile touches an actor thats owner has these player relationships. |
 | AirburstAltitude | 0c0 | 1D World Distance |  | Altitude above terrain below which to explode. Zero effectively deactivates airburst. |
 | ContrailLength | 0 | Integer |  |  |
 | ContrailZOffset | 2047 | Integer |  |  |
@@ -131,7 +131,7 @@ Listed below are a template for weapon definitions as well as its contained type
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Inaccuracy | 0c0 | 1D World Distance |  | The maximum/constant/incremental inaccuracy used in conjunction with the InaccuracyType property. |
-| InaccuracyType | Maximum | InaccuracyType |  | Controls the way inaccuracy is calculated. Possible values are 'Maximum' - scale from 0 to max with range, 'PerCellIncrement' - scale from 0 with range and 'Absolute' - use set value regardless of range. |
+| InaccuracyType | Maximum | [`InaccuracyType`](#inaccuracytype) |  | Controls the way inaccuracy is calculated. Possible values are 'Maximum' - scale from 0 to max with range, 'PerCellIncrement' - scale from 0 with range and 'Absolute' - use set value regardless of range. |
 | Blockable | False | Boolean |  | Projectile can be blocked. |
 | Width | 0c1 | 1D World Distance |  | The width of the projectile. |
 | BlockerScanRadius | -0c1 | 1D World Distance |  | Scan radius for actors with projectile-blocking trait. If set to a negative value (default), it will automatically scale to the blocker with the largest health shape. Only set custom values if you know what you're doing. |
@@ -145,7 +145,7 @@ Listed below are a template for weapon definitions as well as its contained type
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Width | 0c86 | 1D World Distance |  | The width of the zap. |
-| Shape | Cylindrical | BeamRenderableShape |  | The shape of the beam.  Accepts values Cylindrical or Flat. |
+| Shape | Cylindrical | [`BeamRenderableShape`](#beamrenderableshape) |  | The shape of the beam.  Accepts values Cylindrical or Flat. |
 | ZOffset | 0 | Integer |  | Equivalent to sequence ZOffset. Controls Z sorting. |
 | Duration | 10 | Integer |  | The maximum duration (in ticks) of the beam's existence. |
 | DamageDuration | 1 | Integer |  | Total time-frame in ticks that the beam deals damage every DamageInterval. |
@@ -154,11 +154,11 @@ Listed below are a template for weapon definitions as well as its contained type
 | Color | FF0000 | Color (RRGGBB[AA] notation) |  | Color of the beam. |
 | TrackTarget | True | Boolean |  | Beam follows the target. |
 | Inaccuracy | 0c0 | 1D World Distance |  | The maximum/constant/incremental inaccuracy used in conjunction with the InaccuracyType property. |
-| InaccuracyType | Maximum | InaccuracyType |  | Controls the way inaccuracy is calculated. Possible values are 'Maximum' - scale from 0 to max with range, 'PerCellIncrement' - scale from 0 with range and 'Absolute' - use set value regardless of range. |
+| InaccuracyType | Maximum | [`InaccuracyType`](#inaccuracytype) |  | Controls the way inaccuracy is calculated. Possible values are 'Maximum' - scale from 0 to max with range, 'PerCellIncrement' - scale from 0 with range and 'Absolute' - use set value regardless of range. |
 | Blockable | False | Boolean |  | Beam can be blocked. |
 | SecondaryBeam | False | Boolean |  | Draw a second beam (for 'glow' effect). |
 | SecondaryBeamWidth | 0c86 | 1D World Distance |  | The width of the zap. |
-| SecondaryBeamShape | Cylindrical | BeamRenderableShape |  | The shape of the beam.  Accepts values Cylindrical or Flat. |
+| SecondaryBeamShape | Cylindrical | [`BeamRenderableShape`](#beamrenderableshape) |  | The shape of the beam.  Accepts values Cylindrical or Flat. |
 | SecondaryBeamZOffset | 0 | Integer |  | Equivalent to sequence ZOffset. Controls Z sorting. |
 | SecondaryBeamUsePlayerColor | False | Boolean |  |  |
 | SecondaryBeamColor | FF0000 | Color (RRGGBB[AA] notation) |  | Color of the secondary beam. |
@@ -192,7 +192,7 @@ Listed below are a template for weapon definitions as well as its contained type
 | TerrainHeightAware | False | Boolean |  | Is the missile aware of terrain height levels. Only needed for mods with real, non-visual height levels. |
 | Width | 0c1 | 1D World Distance |  | Width of projectile (used for finding blocking actors). |
 | Inaccuracy | 0c0 | 1D World Distance |  | The maximum/constant/incremental inaccuracy used in conjunction with the InaccuracyType property. |
-| InaccuracyType | Absolute | InaccuracyType |  | Controls the way inaccuracy is calculated. Possible values are 'Maximum' - scale from 0 to max with range, 'PerCellIncrement' - scale from 0 with range and 'Absolute' - use set value regardless of range. |
+| InaccuracyType | Absolute | [`InaccuracyType`](#inaccuracytype) |  | Controls the way inaccuracy is calculated. Possible values are 'Maximum' - scale from 0 to max with range, 'PerCellIncrement' - scale from 0 with range and 'Absolute' - use set value regardless of range. |
 | LockOnInaccuracy | -0c1 | 1D World Distance |  | Inaccuracy override when successfully locked onto target. Defaults to Inaccuracy if negative. |
 | LockOnProbability | 100 | Integer |  | Probability of locking onto and following target. |
 | HorizontalRateOfTurn | 20 | 1D World Angle |  | Horizontal rate of turn. |
@@ -231,12 +231,12 @@ Listed below are a template for weapon definitions as well as its contained type
 | -------- | ------------- | ---- | ---------- | ----------- |
 | DamageActorsInLine | False | Boolean |  | Damage all units hit by the beam instead of just the target? |
 | Inaccuracy | 0c0 | 1D World Distance |  | The maximum/constant/incremental inaccuracy used in conjunction with the InaccuracyType property. |
-| InaccuracyType | Maximum | InaccuracyType |  | Controls the way inaccuracy is calculated. Possible values are 'Maximum' - scale from 0 to max with range, 'PerCellIncrement' - scale from 0 with range and 'Absolute' - use set value regardless of range. |
+| InaccuracyType | Maximum | [`InaccuracyType`](#inaccuracytype) |  | Controls the way inaccuracy is calculated. Possible values are 'Maximum' - scale from 0 to max with range, 'PerCellIncrement' - scale from 0 with range and 'Absolute' - use set value regardless of range. |
 | Blockable | False | Boolean |  | Can this projectile be blocked when hitting actors with an IBlocksProjectiles trait. |
 | Duration | 15 | Integer |  | Duration of the beam and helix |
 | ZOffset | 0 | Integer |  | Equivalent to sequence ZOffset. Controls Z sorting. |
 | BeamWidth | 0c86 | 1D World Distance |  | The width of the main trajectory. ("beam"). |
-| BeamShape | Cylindrical | BeamRenderableShape |  | The shape of the beam.  Accepts values Cylindrical or Flat. |
+| BeamShape | Cylindrical | [`BeamRenderableShape`](#beamrenderableshape) |  | The shape of the beam.  Accepts values Cylindrical or Flat. |
 | BeamColor | FFFFFF80 | Color (RRGGBB[AA] notation) |  | Beam color in (A),R,G,B. |
 | BeamPlayerColor | False | Boolean |  | When true, this will override BeamColor parameter and draw the laser with player color. (Still uses BeamColor's alpha information) |
 | BeamAlphaDeltaPerTick | -8 | Integer |  | Beam alpha gets + this value per tick during drawing; hence negative value makes it fade over time. |
@@ -269,7 +269,7 @@ Inherits from: [`Warhead`](#warhead).
 | Range | 1c0 | 1D World Distance |  |  |
 | ValidTargets | Ground, Water | Collection of TargetableType |  | What types of targets are affected. |
 | InvalidTargets |  | Collection of TargetableType |  | What types of targets are unaffected. Overrules ValidTargets. |
-| ValidRelationships | Enemy, Neutral, Ally | PlayerRelationship |  | What player relationships are affected. |
+| ValidRelationships | Enemy, Neutral, Ally | [`PlayerRelationship`](#playerrelationship) |  | What player relationships are affected. |
 | AffectsParent | False | Boolean |  | Can this warhead affect the actor that fired it. |
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
@@ -294,7 +294,7 @@ Inherits from: [`Warhead`](#warhead).
 | Inaccuracy | 0c0 | 1D World Distance |  | The maximum inaccuracy of the effect spawn position relative to actual impact position. |
 | ValidTargets | Ground, Water | Collection of TargetableType |  | What types of targets are affected. |
 | InvalidTargets |  | Collection of TargetableType |  | What types of targets are unaffected. Overrules ValidTargets. |
-| ValidRelationships | Enemy, Neutral, Ally | PlayerRelationship |  | What player relationships are affected. |
+| ValidRelationships | Enemy, Neutral, Ally | [`PlayerRelationship`](#playerrelationship) |  | What player relationships are affected. |
 | AffectsParent | False | Boolean |  | Can this warhead affect the actor that fired it. |
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
@@ -312,7 +312,7 @@ Inherits from: [`Warhead`](#warhead).
 | AddsResourceType |  | String | Require | Will this splatter resources and which? |
 | ValidTargets | Ground, Water | Collection of TargetableType |  | What types of targets are affected. |
 | InvalidTargets |  | Collection of TargetableType |  | What types of targets are unaffected. Overrules ValidTargets. |
-| ValidRelationships | Enemy, Neutral, Ally | PlayerRelationship |  | What player relationships are affected. |
+| ValidRelationships | Enemy, Neutral, Ally | [`PlayerRelationship`](#playerrelationship) |  | What player relationships are affected. |
 | AffectsParent | False | Boolean |  | Can this warhead affect the actor that fired it. |
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
@@ -331,7 +331,7 @@ Inherits from: [`Warhead`](#warhead).
 | ResourceTypes |  | Set of String |  | Resource types to remove with this warhead. If empty, all resource types will be removed. |
 | ValidTargets | Ground, Water | Collection of TargetableType |  | What types of targets are affected. |
 | InvalidTargets |  | Collection of TargetableType |  | What types of targets are unaffected. Overrules ValidTargets. |
-| ValidRelationships | Enemy, Neutral, Ally | PlayerRelationship |  | What player relationships are affected. |
+| ValidRelationships | Enemy, Neutral, Ally | [`PlayerRelationship`](#playerrelationship) |  | What player relationships are affected. |
 | AffectsParent | False | Boolean |  | Can this warhead affect the actor that fired it. |
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
@@ -351,7 +351,7 @@ Inherits from: [`Warhead`](#warhead).
 | Footprint |  | String | Require | Cluster footprint. Cells marked as X will be attacked. Cells marked as x will be attacked randomly until RandomClusterCount is reached. |
 | ValidTargets | Ground, Water | Collection of TargetableType |  | What types of targets are affected. |
 | InvalidTargets |  | Collection of TargetableType |  | What types of targets are unaffected. Overrules ValidTargets. |
-| ValidRelationships | Enemy, Neutral, Ally | PlayerRelationship |  | What player relationships are affected. |
+| ValidRelationships | Enemy, Neutral, Ally | [`PlayerRelationship`](#playerrelationship) |  | What player relationships are affected. |
 | AffectsParent | False | Boolean |  | Can this warhead affect the actor that fired it. |
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
@@ -371,7 +371,7 @@ Inherits from: [`Warhead`](#warhead).
 | Duration | 0 | Integer | Require | Duration of the flashing, measured in ticks. Set to -1 to default to the `Length` of the `FlashPaletteEffect`. |
 | ValidTargets | Ground, Water | Collection of TargetableType |  | What types of targets are affected. |
 | InvalidTargets |  | Collection of TargetableType |  | What types of targets are unaffected. Overrules ValidTargets. |
-| ValidRelationships | Enemy, Neutral, Ally | PlayerRelationship |  | What player relationships are affected. |
+| ValidRelationships | Enemy, Neutral, Ally | [`PlayerRelationship`](#playerrelationship) |  | What player relationships are affected. |
 | AffectsParent | False | Boolean |  | Can this warhead affect the actor that fired it. |
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
@@ -390,7 +390,7 @@ Inherits from: [`Warhead`](#warhead).
 | Range | 1c0 | 1D World Distance |  |  |
 | ValidTargets | Ground, Water | Collection of TargetableType |  | What types of targets are affected. |
 | InvalidTargets |  | Collection of TargetableType |  | What types of targets are unaffected. Overrules ValidTargets. |
-| ValidRelationships | Enemy, Neutral, Ally | PlayerRelationship |  | What player relationships are affected. |
+| ValidRelationships | Enemy, Neutral, Ally | [`PlayerRelationship`](#playerrelationship) |  | What player relationships are affected. |
 | AffectsParent | False | Boolean |  | Can this warhead affect the actor that fired it. |
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
@@ -410,7 +410,7 @@ Inherits from: [`TargetDamageWarhead`](#targetdamagewarhead), [`DamageWarhead`](
 | Versus |  | Dictionary with Key: String, Value: Integer |  | Damage percentage versus each armor type. |
 | ValidTargets | Ground, Water | Collection of TargetableType |  | What types of targets are affected. |
 | InvalidTargets |  | Collection of TargetableType |  | What types of targets are unaffected. Overrules ValidTargets. |
-| ValidRelationships | Enemy, Neutral, Ally | PlayerRelationship |  | What player relationships are affected. |
+| ValidRelationships | Enemy, Neutral, Ally | [`PlayerRelationship`](#playerrelationship) |  | What player relationships are affected. |
 | AffectsParent | False | Boolean |  | Can this warhead affect the actor that fired it. |
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
@@ -429,7 +429,7 @@ Inherits from: [`Warhead`](#warhead).
 | Chance | 100 | Integer |  | Percentage chance the smudge is created. |
 | ValidTargets | Ground, Water | Collection of TargetableType |  | What types of targets are affected. |
 | InvalidTargets |  | Collection of TargetableType |  | What types of targets are unaffected. Overrules ValidTargets. |
-| ValidRelationships | Enemy, Neutral, Ally | PlayerRelationship |  | What player relationships are affected. |
+| ValidRelationships | Enemy, Neutral, Ally | [`PlayerRelationship`](#playerrelationship) |  | What player relationships are affected. |
 | AffectsParent | False | Boolean |  | Can this warhead affect the actor that fired it. |
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
@@ -450,7 +450,7 @@ Inherits from: [`Warhead`](#warhead).
 | Multiplier | 0,0 | 2D Real Number |  | Shake multipliers by the X and Y axis, comma-separated. |
 | ValidTargets | Ground, Water | Collection of TargetableType |  | What types of targets are affected. |
 | InvalidTargets |  | Collection of TargetableType |  | What types of targets are unaffected. Overrules ValidTargets. |
-| ValidRelationships | Enemy, Neutral, Ally | PlayerRelationship |  | What player relationships are affected. |
+| ValidRelationships | Enemy, Neutral, Ally | [`PlayerRelationship`](#playerrelationship) |  | What player relationships are affected. |
 | AffectsParent | False | Boolean |  | Can this warhead affect the actor that fired it. |
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
@@ -467,13 +467,13 @@ Inherits from: [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
 | Spread | 0c43 | 1D World Distance |  | Range between falloff steps. |
 | Falloff | 100, 37, 14, 5, 0 | Collection of Integer |  | Damage percentage at each range step |
 | Range |  | Collection of 1D World Distance |  | Ranges at which each Falloff step is defined. Overrides Spread. |
-| DamageCalculationType | HitShape | DamageCalculationType |  | Controls the way damage is calculated. Possible values are 'HitShape', 'ClosestTargetablePosition' and 'CenterPosition'. |
+| DamageCalculationType | HitShape | [`DamageCalculationType`](#damagecalculationtype) |  | Controls the way damage is calculated. Possible values are 'HitShape', 'ClosestTargetablePosition' and 'CenterPosition'. |
 | Damage | 0 | Integer |  | How much (raw) damage to deal. |
 | DamageTypes |  | Collection of DamageType |  | Types of damage that this warhead causes. Leave empty for no damage types. |
 | Versus |  | Dictionary with Key: String, Value: Integer |  | Damage percentage versus each armor type. |
 | ValidTargets | Ground, Water | Collection of TargetableType |  | What types of targets are affected. |
 | InvalidTargets |  | Collection of TargetableType |  | What types of targets are unaffected. Overrules ValidTargets. |
-| ValidRelationships | Enemy, Neutral, Ally | PlayerRelationship |  | What player relationships are affected. |
+| ValidRelationships | Enemy, Neutral, Ally | [`PlayerRelationship`](#playerrelationship) |  | What player relationships are affected. |
 | AffectsParent | False | Boolean |  | Can this warhead affect the actor that fired it. |
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
@@ -493,7 +493,7 @@ Inherits from: [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
 | Versus |  | Dictionary with Key: String, Value: Integer |  | Damage percentage versus each armor type. |
 | ValidTargets | Ground, Water | Collection of TargetableType |  | What types of targets are affected. |
 | InvalidTargets |  | Collection of TargetableType |  | What types of targets are unaffected. Overrules ValidTargets. |
-| ValidRelationships | Enemy, Neutral, Ally | PlayerRelationship |  | What player relationships are affected. |
+| ValidRelationships | Enemy, Neutral, Ally | [`PlayerRelationship`](#playerrelationship) |  | What player relationships are affected. |
 | AffectsParent | False | Boolean |  | Can this warhead affect the actor that fired it. |
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
@@ -514,11 +514,36 @@ Inherits from: [`Warhead`](#warhead).
 | Damage | 0 | Integer | Require | How much damage to deal. |
 | ValidTargets | Ground, Water | Collection of TargetableType |  | What types of targets are affected. |
 | InvalidTargets |  | Collection of TargetableType |  | What types of targets are unaffected. Overrules ValidTargets. |
-| ValidRelationships | Enemy, Neutral, Ally | PlayerRelationship |  | What player relationships are affected. |
+| ValidRelationships | Enemy, Neutral, Ally | [`PlayerRelationship`](#playerrelationship) |  | What player relationships are affected. |
 | AffectsParent | False | Boolean |  | Can this warhead affect the actor that fired it. |
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
+
+#
+
+
+#
+# Related enums:
+
+
+#### BeamRenderableShape
+{ Cylindrical: 0, Flat: 1 }
+
+#
+
+#### InaccuracyType
+{ Maximum: 0, PerCellIncrement: 1, Absolute: 2 }
+
+#
+
+#### PlayerRelationship
+{ None: 0, Enemy: 1, Neutral: 2, Ally: 4 }
+
+#
+
+#### DamageCalculationType
+{ HitShape: 0, ClosestTargetablePosition: 1, CenterPosition: 2 }
 
 #
 
