@@ -1,6 +1,6 @@
 This documentation is aimed at modders and has been automatically generated for version `dev-20220612` of OpenRA. Please do not edit it directly, but instead add new `[Desc("String")]` tags to the source code.
 
-Listed below are all traits with their properties and their default values plus developer commentary:
+Listed below are all traits with their properties and their default values plus developer commentary and related enums (at the bottom):
 
 ## OpenRA.Mods.Cnc.Traits
 
@@ -243,7 +243,7 @@ Requires trait(s): [`Disguise`](#disguise).
 | AllyPrefix | Allied | String |  | Prefix to display in the tooltip for allied units. |
 | NeutralPrefix |  | String |  | Prefix to display in the tooltip for neutral units. |
 | EnemyPrefix | Enemy | String |  | Prefix to display in the tooltip for enemy units. |
-| GenericVisibility | None | PlayerRelationship |  | Player stances that the generic name should be shown to. |
+| GenericVisibility | None | [`PlayerRelationship`](#playerrelationship) |  | Player stances that the generic name should be shown to. |
 | ShowOwnerRow | True | Boolean |  | Show the actor's owner and their faction flag |
 | Name |  | String |  |  |
 | RequiresCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to enable this trait. |
@@ -260,9 +260,9 @@ Inherits from: [`Trait`](#trait).
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Voice | Action | String | VoiceReference |  |
 | DisguisedCondition |  | String | GrantedConditionReference | The condition to grant to self while disguised. |
-| ValidRelationships | Enemy, Neutral, Ally | PlayerRelationship |  | Player relationships the owner of the disguise target needs. |
+| ValidRelationships | Enemy, Neutral, Ally | [`PlayerRelationship`](#playerrelationship) |  | Player relationships the owner of the disguise target needs. |
 | TargetTypes | Disguise | Collection of TargetableType |  | Target types of actors that this actor disguise as. |
-| RevealDisguiseOn | Attack | RevealDisguiseType |  | Triggers which cause the actor to drop it's disguise. Possible values: None, Attack, Damaged, Unload, Infiltrate, Demolish, Move. |
+| RevealDisguiseOn | Attack | [`RevealDisguiseType`](#revealdisguisetype) |  | Triggers which cause the actor to drop it's disguise. Possible values: None, Attack, Damaged, Unload, Infiltrate, Demolish, Move. |
 | DisguisedAsConditions |  | Dictionary with Key: String, Value: String | ActorReference(None) | Conditions to grant when disguised as specified actor. A dictionary of [actor id]: [condition]. |
 | Cursor | ability | String | CursorReference(0) | Cursor to display when hovering over a valid actor to disguise as. |
 
@@ -303,7 +303,7 @@ Inherits from: [`Building`](#building), [`Trait`](#trait).
 | Weapon |  | String | Require, WeaponReference | The weapon to attack units on top of the wall with when activated. |
 | ActiveCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to activate this trait. |
 | TerrainTypes |  | Set of String |  | Where you are allowed to place the building (Water, Clear, ...) |
-| Footprint |  | Dictionary with Key: 2D Cell Vector, Value: FootprintCellType |  | x means cell is blocked, capital X means blocked but not counting as targetable,  = means part of the footprint but passable, _ means completely empty. |
+| Footprint |  | Dictionary with Key: 2D Cell Vector, Value: FootprintCellType (enum) |  | x means cell is blocked, capital X means blocked but not counting as targetable,  = means part of the footprint but passable, _ means completely empty. |
 | Dimensions | 1,1 | 2D Cell Vector |  |  |
 | LocalCenterOffset | 0,0,0 | 3D World Vector |  | Shift center of the actor by this offset. |
 | RequiresBaseProvider | False | Boolean |  |  |
@@ -398,13 +398,13 @@ Inherits from: [`WithDecoration`](#withdecoration), [`WithDecorationBase`](#with
 | Palette | chrome | String | PaletteReference(IsPlayerPalette) | Palette to render the sprite in. Reference the world actor's PaletteFrom* traits. |
 | IsPlayerPalette | False | Boolean |  | Custom palette is a player palette BaseName |
 | Position | TopLeft | String |  | Position in the actor's selection box to draw the decoration. |
-| ValidRelationships | Ally | PlayerRelationship |  | Player relationships who can view the decoration. |
+| ValidRelationships | Ally | [`PlayerRelationship`](#playerrelationship) |  | Player relationships who can view the decoration. |
 | RequiresSelection | False | Boolean |  | Should this be visible only when selected? |
 | Margin | 0,0 | 2D Integer |  | Offset sprite center position from the selection box edge. |
 | Offsets |  | Dictionary with Key: BooleanExpression, Value: 2D Integer |  | Screen-space offsets to apply when defined conditions are enabled. A dictionary of [condition string]: [x, y offset]. |
 | BlinkInterval | 5 | Integer |  | The number of ticks that each step in the blink pattern in active. |
-| BlinkPattern |  | Collection of BlinkState |  | A pattern of ticks (BlinkInterval long) where the decoration is visible or hidden. |
-| BlinkPatterns |  | Dictionary with Key: BooleanExpression, Value: Collection of BlinkState |  | Override blink conditions to use when defined conditions are enabled. A dictionary of [condition string]: [pattern]. |
+| BlinkPattern |  | Collection of BlinkState (enum) |  | A pattern of ticks (BlinkInterval long) where the decoration is visible or hidden. |
+| BlinkPatterns |  | Dictionary with Key: BooleanExpression, Value: Collection of BlinkState (enum) |  | Override blink conditions to use when defined conditions are enabled. A dictionary of [condition string]: [pattern]. |
 | RequiresCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to enable this trait. |
 
 #
@@ -493,8 +493,8 @@ Inherits from: [`ConditionalTrait`](#conditionaltrait), [`Trait`](#trait).
 | Types |  | Collection of TargetableType |  | The `TargetTypes` from `Targetable` that are allowed to enter. |
 | Voice | Action | String | VoiceReference |  |
 | TargetLineColor | DC143C | Color (RRGGBB[AA] notation) |  | Color to use for the target line. |
-| ValidRelationships | Enemy, Neutral | PlayerRelationship |  | Player relationships the owner of the infiltration target needs. |
-| EnterBehaviour | Dispose | EnterBehaviour |  | Behaviour when entering the target. Possible values are Exit, Suicide, Dispose. |
+| ValidRelationships | Enemy, Neutral | [`PlayerRelationship`](#playerrelationship) |  | Player relationships the owner of the infiltration target needs. |
+| EnterBehaviour | Dispose | [`EnterBehaviour`](#enterbehaviour) |  | Behaviour when entering the target. Possible values are Exit, Suicide, Dispose. |
 | Notification |  | String | NotificationReference(Speech) | Notification to play when a target is infiltrated. |
 | TextNotification |  | String |  | Text notification to display when a target is infiltrated. |
 | PlayerExperience | 0 | Integer |  | Experience to grant to the infiltrating player. |
@@ -702,7 +702,7 @@ Requires trait(s): [`AttackBase`](#attackbase).
 | IncomingSound |  | String |  |  |
 | IncomingSpeechNotification |  | String | NotificationReference(Speech) |  |
 | IncomingTextNotification |  | String |  |  |
-| DisplayTimerRelationships | None | PlayerRelationship |  | Defines to which players the timer is shown. |
+| DisplayTimerRelationships | None | [`PlayerRelationship`](#playerrelationship) |  | Defines to which players the timer is shown. |
 | DisplayBeacon | False | Boolean |  | Beacons are only supported on the Airstrike, Paratroopers, and Nuke powers |
 | BeaconPaletteIsPlayerPalette | True | Boolean |  |  |
 | BeaconPalette | player | String | PaletteReference(BeaconPaletteIsPlayerPalette) |  |
@@ -773,7 +773,7 @@ Inherits from: [`SupportPower`](#supportpower), [`PausableConditionalTrait`](#pa
 | IncomingSound |  | String |  |  |
 | IncomingSpeechNotification |  | String | NotificationReference(Speech) |  |
 | IncomingTextNotification |  | String |  |  |
-| DisplayTimerRelationships | None | PlayerRelationship |  | Defines to which players the timer is shown. |
+| DisplayTimerRelationships | None | [`PlayerRelationship`](#playerrelationship) |  | Defines to which players the timer is shown. |
 | DisplayBeacon | False | Boolean |  | Beacons are only supported on the Airstrike, Paratroopers, and Nuke powers |
 | BeaconPaletteIsPlayerPalette | True | Boolean |  |  |
 | BeaconPalette | player | String | PaletteReference(BeaconPaletteIsPlayerPalette) |  |
@@ -843,7 +843,7 @@ Inherits from: [`SupportPower`](#supportpower), [`PausableConditionalTrait`](#pa
 | IncomingSound |  | String |  |  |
 | IncomingSpeechNotification |  | String | NotificationReference(Speech) |  |
 | IncomingTextNotification |  | String |  |  |
-| DisplayTimerRelationships | None | PlayerRelationship |  | Defines to which players the timer is shown. |
+| DisplayTimerRelationships | None | [`PlayerRelationship`](#playerrelationship) |  | Defines to which players the timer is shown. |
 | DisplayBeacon | False | Boolean |  | Beacons are only supported on the Airstrike, Paratroopers, and Nuke powers |
 | BeaconPaletteIsPlayerPalette | True | Boolean |  |  |
 | BeaconPalette | player | String | PaletteReference(BeaconPaletteIsPlayerPalette) |  |
@@ -914,7 +914,7 @@ Inherits from: [`SupportPower`](#supportpower), [`PausableConditionalTrait`](#pa
 | IncomingSound |  | String |  |  |
 | IncomingSpeechNotification |  | String | NotificationReference(Speech) |  |
 | IncomingTextNotification |  | String |  |  |
-| DisplayTimerRelationships | None | PlayerRelationship |  | Defines to which players the timer is shown. |
+| DisplayTimerRelationships | None | [`PlayerRelationship`](#playerrelationship) |  | Defines to which players the timer is shown. |
 | DisplayBeacon | False | Boolean |  | Beacons are only supported on the Airstrike, Paratroopers, and Nuke powers |
 | BeaconPaletteIsPlayerPalette | True | Boolean |  |  |
 | BeaconPalette | player | String | PaletteReference(BeaconPaletteIsPlayerPalette) |  |
@@ -979,7 +979,7 @@ Inherits from: [`SupportPower`](#supportpower), [`PausableConditionalTrait`](#pa
 | IncomingSound |  | String |  |  |
 | IncomingSpeechNotification |  | String | NotificationReference(Speech) |  |
 | IncomingTextNotification |  | String |  |  |
-| DisplayTimerRelationships | None | PlayerRelationship |  | Defines to which players the timer is shown. |
+| DisplayTimerRelationships | None | [`PlayerRelationship`](#playerrelationship) |  | Defines to which players the timer is shown. |
 | DisplayBeacon | False | Boolean |  | Beacons are only supported on the Airstrike, Paratroopers, and Nuke powers |
 | BeaconPaletteIsPlayerPalette | True | Boolean |  |  |
 | BeaconPalette | player | String | PaletteReference(BeaconPaletteIsPlayerPalette) |  |
@@ -1046,7 +1046,7 @@ Inherits from: [`SupportPower`](#supportpower), [`PausableConditionalTrait`](#pa
 | IncomingSound |  | String |  |  |
 | IncomingSpeechNotification |  | String | NotificationReference(Speech) |  |
 | IncomingTextNotification |  | String |  |  |
-| DisplayTimerRelationships | None | PlayerRelationship |  | Defines to which players the timer is shown. |
+| DisplayTimerRelationships | None | [`PlayerRelationship`](#playerrelationship) |  | Defines to which players the timer is shown. |
 | DisplayBeacon | False | Boolean |  | Beacons are only supported on the Airstrike, Paratroopers, and Nuke powers |
 | BeaconPaletteIsPlayerPalette | True | Boolean |  |  |
 | BeaconPalette | player | String | PaletteReference(BeaconPaletteIsPlayerPalette) |  |
@@ -1206,7 +1206,7 @@ Inherits from: [`Trait`](#trait).
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Name | normals | String | PaletteDefinition(False) |  |
-| Type | TiberianSun | NormalType |  | Can be TiberianSun or RedAlert2 |
+| Type | TiberianSun | [`NormalType`](#normaltype) |  | Can be TiberianSun or RedAlert2 |
 
 #
 
@@ -1533,7 +1533,7 @@ Inherits from: [`Trait`](#trait).
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
 | ValidTypes |  | Set of String |  | Accepted `DeliversCash` types. Leave empty to accept all types. |
-| ValidRelationships | Ally | PlayerRelationship |  | Player relationships the owner of the delivering actor needs. |
+| ValidRelationships | Ally | [`PlayerRelationship`](#playerrelationship) |  | Player relationships the owner of the delivering actor needs. |
 | Sounds |  | Collection of String |  | Play a randomly selected sound from this list when accepting cash. |
 
 #
@@ -1549,7 +1549,7 @@ Requires trait(s): [`GainsExperience`](#gainsexperience).
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
 | ValidTypes |  | Set of String |  | Accepted `DeliversExperience` types. Leave empty to accept all types. |
-| ValidRelationships | Ally | PlayerRelationship |  | Player relationships the owner of the delivering actor needs. |
+| ValidRelationships | Ally | [`PlayerRelationship`](#playerrelationship) |  | Player relationships the owner of the delivering actor needs. |
 
 #
 
@@ -1572,7 +1572,7 @@ Inherits from: [`PausableConditionalTrait`](#pausableconditionaltrait), [`Condit
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
-| IdleBehavior | None | IdleBehaviorType |  | Behavior when aircraft becomes idle. Options are Land, ReturnToBase, LeaveMap, and None. 'Land' will behave like 'None' (hover or circle) if a suitable landing site is not available. |
+| IdleBehavior | None | [`IdleBehaviorType`](#idlebehaviortype) |  | Behavior when aircraft becomes idle. Options are Land, ReturnToBase, LeaveMap, and None. 'Land' will behave like 'None' (hover or circle) if a suitable landing site is not available. |
 | CruiseAltitude | 1c256 | 1D World Distance |  |  |
 | Repulsable | True | Boolean |  | Whether the aircraft can be repulsed. |
 | IdealSeparation | 1c682 | 1D World Distance |  | The distance it tries to maintain from other aircraft if repulsable. |
@@ -1631,7 +1631,7 @@ Requires trait(s): [`Aircraft`](#aircraft).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
-| AttackType | Default | AirAttackType |  | Attack behavior. Currently supported types are: Default: Attack while following the default movement rules. Hover: Hover, even if the Aircraft can't hover while idle. Strafe: Perform a fixed-length attack run on the target. |
+| AttackType | Default | [`AirAttackType`](#airattacktype) |  | Attack behavior. Currently supported types are: Default: Attack while following the default movement rules. Hover: Hover, even if the Aircraft can't hover while idle. Strafe: Perform a fixed-length attack run on the target. |
 | StrafeRunLength | 0c0 | 1D World Distance |  | Distance the strafing aircraft makes to a target before turning for another pass. When set to WDist.Zero this defaults to the maximum armament range. |
 | AbortOnResupply | True | Boolean |  | Does this actor cancel its attack activity when it needs to resupply? Setting this to 'false' will make the actor resume attack after reloading. |
 | OpportunityFire | True | Boolean |  | Automatically acquire and fire on targets of opportunity when not actively attacking. |
@@ -1670,6 +1670,156 @@ Inherits from: [`AttackBase`](#attackbase), [`PausableConditionalTrait`](#pausab
 | FacingTolerance | 512 | 1D World Angle |  | Tolerance for attack angle. Range [0, 512], 512 covers 360 degrees. |
 | PauseOnCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to pause this trait. |
 | RequiresCondition |  | BooleanExpression | ConsumedConditionReference | Boolean expression defining the condition to enable this trait. |
+
+#
+
+
+#
+# Related enums:
+
+
+#### PlayerRelationship
+{ None: 0, Enemy: 1, Neutral: 2, Ally: 4 }
+
+#
+
+#### RevealDisguiseType
+{ None: 0, Attack: 1, Damaged: 2, Unload: 4, Infiltrate: 8, Demolish: 16, Move: 32 }
+
+#
+
+#### EnterBehaviour
+{ Exit: 0, Suicide: 1, Dispose: 2 }
+
+#
+
+#### NormalType
+{ TiberianSun: 2, RedAlert2: 4 }
+
+#
+
+#### IdleBehaviorType
+{ None: 0, Land: 1, ReturnToBase: 2, LeaveMap: 3, LeaveMapAtClosestEdge: 4 }
+
+#
+
+#### AirAttackType
+{ Default: 0, Hover: 1, Strafe: 2 }
+
+#
+
+#### UnitStance
+{ HoldFire: 0, ReturnFire: 1, Defend: 2, AttackAnything: 3 }
+
+#
+
+#### PlaceBuildingCellType
+{ None: 0, Valid: 1, Invalid: 2, LineBuild: 4 }
+
+#
+
+#### DamageState
+{ Undamaged: 1, Light: 2, Medium: 4, Heavy: 8, Critical: 16, Dead: 32 }
+
+#
+
+#### UncloakType
+{ None: 0, Attack: 1, Move: 2, Unload: 4, Infiltrate: 8, Demolish: 16, Damage: 32, Heal: 64, SelfHeal: 128, Dock: 256 }
+
+#
+
+#### LineBuildDirection
+{ Unset: 0, X: 1, Y: 2 }
+
+#
+
+#### MovementType
+{ None: 0, Horizontal: 1, Vertical: 2, Turn: 4 }
+
+#
+
+#### PowerState
+{ Normal: 1, Low: 2, Critical: 4 }
+
+#
+
+#### VisibilityType
+{ Footprint: 0, CenterPosition: 1, GroundPosition: 2 }
+
+#
+
+#### DamageSource
+{ Self: 0, Killer: 1 }
+
+#
+
+#### ExplosionType
+{ Footprint: 0, CenterPosition: 1 }
+
+#
+
+#### SelectionPriorityModifiers
+{ None: 0, Ctrl: 1, Alt: 2 }
+
+#
+
+#### OwnerLostActionType
+{ ChangeOwner: 0, Dispose: 1, Kill: 2 }
+
+#
+
+#### EffectType
+{ None: 0, Black: 1, Desaturated: 2 }
+
+#
+
+#### OwnerType
+{ Victim: 0, Killer: 1, InternalName: 2 }
+
+#
+
+#### ElevatedBridgePlaceholderOrientation
+{ X: 0, Y: 1 }
+
+#
+
+#### ActorFlashType
+{ Overlay: 0, Tint: 1 }
+
+#
+
+#### BlendMode
+{ None: 0, Alpha: 1, Additive: 2, Subtractive: 3, Multiply: 4, Multiplicative: 5, DoubleMultiplicative: 6, LowAdditive: 7, Screen: 8, Translucent: 9 }
+
+#
+
+#### TrailType
+{ Cell: 0, CenterPosition: 1 }
+
+#
+
+#### DetectionCircleVisibility
+{ Always: 0, WhenSelected: 1 }
+
+#
+
+#### RangeCircleMode
+{ Maximum: 0, Minimum: 1 }
+
+#
+
+#### AttackDelayType
+{ Preparation: 0, Attack: 1 }
+
+#
+
+#### RangeCircleVisibility
+{ Always: 0, WhenSelected: 1 }
+
+#
+
+#### ResupplyType
+{ None: 0, Rearm: 1, Repair: 2 }
 
 #
 
