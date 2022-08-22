@@ -5,6 +5,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 ## OpenRA.GameRules
 
 ### Weapon
+
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Range | 0c0 | 1D World Distance |  | The maximum range the weapon can fire. |
@@ -28,12 +29,13 @@ Listed below are a template for weapon definitions and the types it can use (war
 ## OpenRA.Mods.Cnc.Projectiles
 
 ### TeslaZap
+
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Image | litning | String |  |  |
-| BrightSequence | bright | String | SequenceReference(Image) |  |
-| DimSequence | dim | String | SequenceReference(Image) |  |
-| Palette | effect | String | PaletteReference(False) |  |
+| BrightSequence | bright | String | SequenceReference (Image) |  |
+| DimSequence | dim | String | SequenceReference (Image) |  |
+| Palette | effect | String | PaletteReference (False) |  |
 | BrightZaps | 1 | Integer |  |  |
 | DimZaps | 2 | Integer |  |  |
 | Duration | 2 | Integer |  |  |
@@ -43,6 +45,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 ## OpenRA.Mods.Common.Projectiles
 
 ### AreaBeam
+
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Speed | 0c128 | Collection of 1D World Distance |  | Projectile speed in WDist / tick, two values indicate a randomly picked velocity per beam. |
@@ -61,23 +64,25 @@ Listed below are a template for weapon definitions and the types it can use (war
 | ZOffset | 0 | Integer |  | Equivalent to sequence ZOffset. Controls Z sorting. |
 | Color | FF0000 | Color (RRGGBB[AA] notation) |  | Color of the beam. |
 | UsePlayerColor | False | Boolean |  | Beam color is the player's color. |
+
 ### Bullet
+
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Speed | 0c17 | Collection of 1D World Distance |  | Projectile speed in WDist / tick, two values indicate variable velocity. |
 | Inaccuracy | 0c0 | 1D World Distance |  | The maximum/constant/incremental inaccuracy used in conjunction with the InaccuracyType property. |
 | InaccuracyType | Maximum | InaccuracyType |  | Controls the way inaccuracy is calculated. Possible values are 'Maximum' - scale from 0 to max with range, 'PerCellIncrement' - scale from 0 with range and 'Absolute' - use set value regardless of range. |
 | Image |  | String |  | Image to display. |
-| Sequences | idle | Collection of String | SequenceReference(Image) | Loop a randomly chosen sequence of Image from this list while this projectile is moving. |
-| Palette | effect | String | PaletteReference(IsPlayerPalette) | The palette used to draw this projectile. |
+| Sequences | idle | Collection of String | SequenceReference (Image) | Loop a randomly chosen sequence of Image from this list while this projectile is moving. |
+| Palette | effect | String | PaletteReference (IsPlayerPalette) | The palette used to draw this projectile. |
 | IsPlayerPalette | False | Boolean |  | Palette is a player palette BaseName |
 | Shadow | False | Boolean |  | Does this projectile have a shadow? |
 | ShadowColor | 0000008C | Color (RRGGBB[AA] notation) |  | Color to draw shadow if Shadow is true. |
 | TrailImage |  | String |  | Trail animation. |
-| TrailSequences | idle | Collection of String | SequenceReference(TrailImage) | Loop a randomly chosen sequence of TrailImage from this list while this projectile is moving. |
+| TrailSequences | idle | Collection of String | SequenceReference (TrailImage) | Loop a randomly chosen sequence of TrailImage from this list while this projectile is moving. |
 | TrailInterval | 2 | Integer |  | Interval in ticks between each spawned Trail animation. |
 | TrailDelay | 1 | Integer |  | Delay in ticks until trail animation is spawned. |
-| TrailPalette | effect | String | PaletteReference(TrailUsePlayerPalette) | Palette used to render the trail sequence. |
+| TrailPalette | effect | String | PaletteReference (TrailUsePlayerPalette) | Palette used to render the trail sequence. |
 | TrailUsePlayerPalette | False | Boolean |  | Use the Player Palette to render the trail sequence. |
 | Blockable | True | Boolean |  | Is this blocked by actors with BlocksProjectiles trait. |
 | Width | 0c1 | 1D World Distance |  | Width of projectile (used for finding blocking actors). |
@@ -94,18 +99,21 @@ Listed below are a template for weapon definitions and the types it can use (war
 | ContrailUsePlayerColor | False | Boolean |  |  |
 | ContrailDelay | 1 | Integer |  |  |
 | ContrailWidth | 0c64 | 1D World Distance |  |  |
+
 ### GravityBomb
+
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Image |  | String |  |  |
-| Sequences | idle | Collection of String | SequenceReference(Image) | Loop a randomly chosen sequence of Image from this list while falling. |
-| OpenSequence |  | String | SequenceReference(Image) | Sequence to play when launched. Skipped if null or empty. |
-| Palette | effect | String | PaletteReference(False) | The palette used to draw this projectile. |
+| Sequences | idle | Collection of String | SequenceReference (Image) | Loop a randomly chosen sequence of Image from this list while falling. |
+| OpenSequence |  | String | SequenceReference (Image) | Sequence to play when launched. Skipped if null or empty. |
+| Palette | effect | String | PaletteReference (False) | The palette used to draw this projectile. |
 | IsPlayerPalette | False | Boolean |  | Palette is a player palette BaseName |
 | Shadow | False | Boolean |  | Does this projectile have a shadow? |
 | ShadowColor | 0000008C | Color (RRGGBB[AA] notation) |  | Color to draw shadow if Shadow is true. |
 | Velocity | 0,0,0 | 3D World Vector |  | Projectile movement vector per tick (forward, right, up), use negative values for opposite directions. |
 | Acceleration | 0,0,-15 | 3D World Vector |  | Value added to Velocity every tick. |
+
 ### InstantHit
 **Simple, invisible, usually direct-on-target projectile.**
 
@@ -116,6 +124,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 | Blockable | False | Boolean |  | Projectile can be blocked. |
 | Width | 0c1 | 1D World Distance |  | The width of the projectile. |
 | BlockerScanRadius | -0c1 | 1D World Distance |  | Scan radius for actors with projectile-blocking trait. If set to a negative value (default), it will automatically scale to the blocker with the largest health shape. Only set custom values if you know what you're doing. |
+
 ### LaserZap
 **Not a sprite, but an engine effect.**
 
@@ -140,17 +149,19 @@ Listed below are a template for weapon definitions and the types it can use (war
 | SecondaryBeamUsePlayerColor | False | Boolean |  |  |
 | SecondaryBeamColor | FF0000 | Color (RRGGBB[AA] notation) |  | Color of the secondary beam. |
 | HitAnim |  | String |  | Impact animation. |
-| HitAnimSequence | idle | String | SequenceReference(HitAnim) | Sequence of impact animation to use. |
-| HitAnimPalette | effect | String | PaletteReference(False) |  |
+| HitAnimSequence | idle | String | SequenceReference (HitAnim) | Sequence of impact animation to use. |
+| HitAnimPalette | effect | String | PaletteReference (False) |  |
 | LaunchEffectImage |  | String |  | Image containing launch effect sequence. |
-| LaunchEffectSequence |  | String | SequenceReference(LaunchEffectImage) | Launch effect sequence to play. |
-| LaunchEffectPalette | effect | String | PaletteReference(False) | Palette to use for launch effect. |
+| LaunchEffectSequence |  | String | SequenceReference (LaunchEffectImage) | Launch effect sequence to play. |
+| LaunchEffectPalette | effect | String | PaletteReference (False) | Palette to use for launch effect. |
+
 ### Missile
+
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Image |  | String |  | Name of the image containing the projectile sequence. |
-| Sequences | idle | Collection of String | SequenceReference(Image) | Loop a randomly chosen sequence of Image from this list while this projectile is moving. |
-| Palette | effect | String | PaletteReference(IsPlayerPalette) | Palette used to render the projectile sequence. |
+| Sequences | idle | Collection of String | SequenceReference (Image) | Loop a randomly chosen sequence of Image from this list while this projectile is moving. |
+| Palette | effect | String | PaletteReference (IsPlayerPalette) | Palette used to render the projectile sequence. |
 | IsPlayerPalette | False | Boolean |  | Palette is a player palette BaseName |
 | Shadow | False | Boolean |  | Does this projectile have a shadow? |
 | ShadowColor | 0000008C | Color (RRGGBB[AA] notation) |  | Color to draw shadow if Shadow is true. |
@@ -177,8 +188,8 @@ Listed below are a template for weapon definitions and the types it can use (war
 | CruiseAltitude | 0c512 | 1D World Distance |  | Cruise altitude. Zero means no cruise altitude used. |
 | HomingActivationDelay | 0 | Integer |  | Activate homing mechanism after this many ticks. |
 | TrailImage |  | String |  | Image that contains the trail animation. |
-| TrailSequences | idle | Collection of String | SequenceReference(TrailImage) | Loop a randomly chosen sequence of TrailImage from this list while this projectile is moving. |
-| TrailPalette | effect | String | PaletteReference(TrailUsePlayerPalette) | Palette used to render the trail sequence. |
+| TrailSequences | idle | Collection of String | SequenceReference (TrailImage) | Loop a randomly chosen sequence of TrailImage from this list while this projectile is moving. |
+| TrailPalette | effect | String | PaletteReference (TrailUsePlayerPalette) | Palette used to render the trail sequence. |
 | TrailUsePlayerPalette | False | Boolean |  | Use the Player Palette to render the trail sequence. |
 | TrailInterval | 2 | Integer |  | Interval in ticks between spawning trail animation. |
 | TrailWhenDeactivated | False | Boolean |  | Should trail animation be spawned when the propulsion is not activated. |
@@ -193,6 +204,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 | BoundToTerrainType |  | String |  | Explodes when leaving the following terrain type, e.g., Water for torpedoes. |
 | AllowSnapping | False | Boolean |  | Allow the missile to snap to the target, meaning jumping to the target immediately when the missile enters the radius of the current speed around the target. |
 | CloseEnough | 0c298 | 1D World Distance |  | Explodes when inside this proximity radius to target. Note: If this value is lower than the missile speed, this check might not trigger fast enough, causing the missile to fly past the target. |
+
 ### Railgun
 **Laser effect with helix coiling around.**
 
@@ -219,15 +231,13 @@ Listed below are a template for weapon definitions and the types it can use (war
 | HelixColor | FFFFFF80 | Color (RRGGBB[AA] notation) |  | Helix color in (A),R,G,B. |
 | HelixPlayerColor | False | Boolean |  | Draw helix in PlayerColor? Overrides RGB part of the HelixColor. (Still uses HelixColor's alpha information) |
 | HitAnim |  | String |  | Impact animation. |
-| HitAnimSequence | idle | String | SequenceReference(HitAnim) | Sequence of impact animation to use. |
-| HitAnimPalette | effect | String | PaletteReference(False) |  |
+| HitAnimSequence | idle | String | SequenceReference (HitAnim) | Sequence of impact animation to use. |
+| HitAnimPalette | effect | String | PaletteReference (False) |  |
 
 ## OpenRA.Mods.Common.Warheads
 
 ### ChangeOwnerWarhead
 **Interacts with the TemporaryOwnerManager trait.**
-
-Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -240,14 +250,14 @@ Inherits from: [`Warhead`](#warhead).
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
+
 ### CreateEffectWarhead
-Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
-| Explosions |  | Collection of String | SequenceReference(Image) | List of explosion sequences that can be used. |
+| Explosions |  | Collection of String | SequenceReference (Image) | List of explosion sequences that can be used. |
 | Image | explosion | String |  | Image containing explosion effect sequence. |
-| ExplosionPalette | effect | String | PaletteReference(UsePlayerPalette) | Palette to use for explosion effect. |
+| ExplosionPalette | effect | String | PaletteReference (UsePlayerPalette) | Palette to use for explosion effect. |
 | UsePlayerPalette | False | Boolean |  | Remap explosion effect to player color, if art supports it. |
 | ForceDisplayAtGroundLevel | False | Boolean |  | Display explosion effect at ground level, regardless of explosion altitude. |
 | ImpactSounds |  | Collection of String |  | List of sounds that can be played on impact. |
@@ -261,8 +271,8 @@ Inherits from: [`Warhead`](#warhead).
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
+
 ### CreateResourceWarhead
-Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -275,8 +285,8 @@ Inherits from: [`Warhead`](#warhead).
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
+
 ### DestroyResourceWarhead
-Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -290,8 +300,8 @@ Inherits from: [`Warhead`](#warhead).
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
+
 ### FireClusterWarhead
-Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -306,10 +316,9 @@ Inherits from: [`Warhead`](#warhead).
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
+
 ### FlashPaletteEffectWarhead
 **Used to trigger a FlashPaletteEffect trait on the world actor.**
-
-Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -322,8 +331,8 @@ Inherits from: [`Warhead`](#warhead).
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
+
 ### GrantExternalConditionWarhead
-Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -337,8 +346,9 @@ Inherits from: [`Warhead`](#warhead).
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
+
 ### HealthPercentageDamageWarhead
-Inherits from: [`TargetDamageWarhead`](#targetdamagewarhead), [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
+###### Inherits from: [`TargetDamageWarhead`](#targetdamagewarhead), `DamageWarhead`.
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -353,8 +363,8 @@ Inherits from: [`TargetDamageWarhead`](#targetdamagewarhead), [`DamageWarhead`](
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
+
 ### LeaveSmudgeWarhead
-Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -368,10 +378,9 @@ Inherits from: [`Warhead`](#warhead).
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
+
 ### ShakeScreenWarhead
 **Makes the screen shake.**
-
-Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -385,8 +394,9 @@ Inherits from: [`Warhead`](#warhead).
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
+
 ### SpreadDamageWarhead
-Inherits from: [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
+###### Inherits from: `DamageWarhead`.
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -404,8 +414,9 @@ Inherits from: [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
 | AirThreshold | 0c128 | 1D World Distance |  | If impact is above this altitude, warheads that would affect terrain ignore terrain target types (and either do nothing or perform their own checks). |
 | Delay | 0 | Integer |  | Delay in ticks before applying the warhead effect. 0 = instant (old model). |
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
+
 ### TargetDamageWarhead
-Inherits from: [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
+###### Inherits from: `DamageWarhead`.
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -425,8 +436,6 @@ Inherits from: [`DamageWarhead`](#damagewarhead), [`Warhead`](#warhead).
 
 ### DamagesConcreteWarhead
 **Interacts with the BuildableTerrainLayer trait.**
-
-Inherits from: [`Warhead`](#warhead).
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
