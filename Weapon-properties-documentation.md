@@ -29,6 +29,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 ## OpenRA.Mods.Cnc.Projectiles
 
 ### TeslaZap
+**Instant-hit projectile used to create electricity-like effects.**
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -45,6 +46,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 ## OpenRA.Mods.Common.Projectiles
 
 ### AreaBeam
+**Beam projectile that travels in a straight line.**
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -66,6 +68,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 | UsePlayerColor | False | Boolean |  | Beam color is the player's color. |
 
 ### Bullet
+**Projectile that travels in a straight line or arc.**
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -101,6 +104,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 | ContrailWidth | 0c64 | 1D World Distance |  |  |
 
 ### GravityBomb
+**Projectile with customisable acceleration vector.**
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -115,7 +119,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 | Acceleration | 0,0,-15 | 3D World Vector |  | Value added to Velocity every tick. |
 
 ### InstantHit
-**Simple, invisible, usually direct-on-target projectile.**
+**Instant, invisible, usually direct-on-target projectile.**
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -156,6 +160,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 | LaunchEffectPalette | effect | String | PaletteReference | Palette to use for launch effect. |
 
 ### Missile
+**Projectile with smart tracking.**
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -252,6 +257,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
 ### CreateEffectWarhead
+**Spawn a sprite with sound.**
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -273,6 +279,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
 ### CreateResourceWarhead
+**Creates resources in a circle.**
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -287,6 +294,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
 ### DestroyResourceWarhead
+**Destroys resources in a circle.**
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -302,6 +310,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
 ### FireClusterWarhead
+**Fires weapons from the point of impact.**
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -333,6 +342,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
 ### GrantExternalConditionWarhead
+**Grant an external condition to hit actors.**
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -348,6 +358,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
 ### HealthPercentageDamageWarhead
+**Apply damage based on the target's health.**
 ###### Inherits from: [`TargetDamageWarhead`](#targetdamagewarhead), `DamageWarhead`.
 
 | Property | Default Value | Type | Attributes | Description |
@@ -365,6 +376,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
 ### LeaveSmudgeWarhead
+**Creates a smudge in `SmudgeLayer`.**
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
@@ -396,6 +408,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
 ### SpreadDamageWarhead
+**Apply damage in a specified range.**
 ###### Inherits from: `DamageWarhead`.
 
 | Property | Default Value | Type | Attributes | Description |
@@ -416,6 +429,7 @@ Listed below are a template for weapon definitions and the types it can use (war
 | DebugOverlayColor | FF0000 | Color (RRGGBB[AA] notation) |  | The color used for this warhead's visualization in the world's `WarheadDebugOverlay` trait. |
 
 ### TargetDamageWarhead
+**Apply damage to the targeted actor.**
 ###### Inherits from: `DamageWarhead`.
 
 | Property | Default Value | Type | Attributes | Description |
