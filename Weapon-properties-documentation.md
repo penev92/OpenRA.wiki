@@ -33,9 +33,9 @@ Listed below are a template for weapon definitions and the types it can use (war
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Image | litning | String |  |  |
-| BrightSequence | bright | String | SequenceReference (Image) |  |
-| DimSequence | dim | String | SequenceReference (Image) |  |
-| Palette | effect | String | PaletteReference (False) |  |
+| BrightSequence | bright | String | SequenceReference |  |
+| DimSequence | dim | String | SequenceReference |  |
+| Palette | effect | String | PaletteReference |  |
 | BrightZaps | 1 | Integer |  |  |
 | DimZaps | 2 | Integer |  |  |
 | Duration | 2 | Integer |  |  |
@@ -73,16 +73,16 @@ Listed below are a template for weapon definitions and the types it can use (war
 | Inaccuracy | 0c0 | 1D World Distance |  | The maximum/constant/incremental inaccuracy used in conjunction with the InaccuracyType property. |
 | InaccuracyType | Maximum | InaccuracyType |  | Controls the way inaccuracy is calculated. Possible values are 'Maximum' - scale from 0 to max with range, 'PerCellIncrement' - scale from 0 with range and 'Absolute' - use set value regardless of range. |
 | Image |  | String |  | Image to display. |
-| Sequences | idle | Collection of String | SequenceReference (Image) | Loop a randomly chosen sequence of Image from this list while this projectile is moving. |
-| Palette | effect | String | PaletteReference (IsPlayerPalette) | The palette used to draw this projectile. |
+| Sequences | idle | Collection of String | SequenceReference | Loop a randomly chosen sequence of Image from this list while this projectile is moving. |
+| Palette | effect | String | PaletteReference | The palette used to draw this projectile. |
 | IsPlayerPalette | False | Boolean |  | Palette is a player palette BaseName |
 | Shadow | False | Boolean |  | Does this projectile have a shadow? |
 | ShadowColor | 0000008C | Color (RRGGBB[AA] notation) |  | Color to draw shadow if Shadow is true. |
 | TrailImage |  | String |  | Trail animation. |
-| TrailSequences | idle | Collection of String | SequenceReference (TrailImage) | Loop a randomly chosen sequence of TrailImage from this list while this projectile is moving. |
+| TrailSequences | idle | Collection of String | SequenceReference | Loop a randomly chosen sequence of TrailImage from this list while this projectile is moving. |
 | TrailInterval | 2 | Integer |  | Interval in ticks between each spawned Trail animation. |
 | TrailDelay | 1 | Integer |  | Delay in ticks until trail animation is spawned. |
-| TrailPalette | effect | String | PaletteReference (TrailUsePlayerPalette) | Palette used to render the trail sequence. |
+| TrailPalette | effect | String | PaletteReference | Palette used to render the trail sequence. |
 | TrailUsePlayerPalette | False | Boolean |  | Use the Player Palette to render the trail sequence. |
 | Blockable | True | Boolean |  | Is this blocked by actors with BlocksProjectiles trait. |
 | Width | 0c1 | 1D World Distance |  | Width of projectile (used for finding blocking actors). |
@@ -105,9 +105,9 @@ Listed below are a template for weapon definitions and the types it can use (war
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Image |  | String |  |  |
-| Sequences | idle | Collection of String | SequenceReference (Image) | Loop a randomly chosen sequence of Image from this list while falling. |
-| OpenSequence |  | String | SequenceReference (Image) | Sequence to play when launched. Skipped if null or empty. |
-| Palette | effect | String | PaletteReference (False) | The palette used to draw this projectile. |
+| Sequences | idle | Collection of String | SequenceReference | Loop a randomly chosen sequence of Image from this list while falling. |
+| OpenSequence |  | String | SequenceReference | Sequence to play when launched. Skipped if null or empty. |
+| Palette | effect | String | PaletteReference | The palette used to draw this projectile. |
 | IsPlayerPalette | False | Boolean |  | Palette is a player palette BaseName |
 | Shadow | False | Boolean |  | Does this projectile have a shadow? |
 | ShadowColor | 0000008C | Color (RRGGBB[AA] notation) |  | Color to draw shadow if Shadow is true. |
@@ -149,19 +149,19 @@ Listed below are a template for weapon definitions and the types it can use (war
 | SecondaryBeamUsePlayerColor | False | Boolean |  |  |
 | SecondaryBeamColor | FF0000 | Color (RRGGBB[AA] notation) |  | Color of the secondary beam. |
 | HitAnim |  | String |  | Impact animation. |
-| HitAnimSequence | idle | String | SequenceReference (HitAnim) | Sequence of impact animation to use. |
-| HitAnimPalette | effect | String | PaletteReference (False) |  |
+| HitAnimSequence | idle | String | SequenceReference | Sequence of impact animation to use. |
+| HitAnimPalette | effect | String | PaletteReference |  |
 | LaunchEffectImage |  | String |  | Image containing launch effect sequence. |
-| LaunchEffectSequence |  | String | SequenceReference (LaunchEffectImage) | Launch effect sequence to play. |
-| LaunchEffectPalette | effect | String | PaletteReference (False) | Palette to use for launch effect. |
+| LaunchEffectSequence |  | String | SequenceReference | Launch effect sequence to play. |
+| LaunchEffectPalette | effect | String | PaletteReference | Palette to use for launch effect. |
 
 ### Missile
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
 | Image |  | String |  | Name of the image containing the projectile sequence. |
-| Sequences | idle | Collection of String | SequenceReference (Image) | Loop a randomly chosen sequence of Image from this list while this projectile is moving. |
-| Palette | effect | String | PaletteReference (IsPlayerPalette) | Palette used to render the projectile sequence. |
+| Sequences | idle | Collection of String | SequenceReference | Loop a randomly chosen sequence of Image from this list while this projectile is moving. |
+| Palette | effect | String | PaletteReference | Palette used to render the projectile sequence. |
 | IsPlayerPalette | False | Boolean |  | Palette is a player palette BaseName |
 | Shadow | False | Boolean |  | Does this projectile have a shadow? |
 | ShadowColor | 0000008C | Color (RRGGBB[AA] notation) |  | Color to draw shadow if Shadow is true. |
@@ -188,8 +188,8 @@ Listed below are a template for weapon definitions and the types it can use (war
 | CruiseAltitude | 0c512 | 1D World Distance |  | Cruise altitude. Zero means no cruise altitude used. |
 | HomingActivationDelay | 0 | Integer |  | Activate homing mechanism after this many ticks. |
 | TrailImage |  | String |  | Image that contains the trail animation. |
-| TrailSequences | idle | Collection of String | SequenceReference (TrailImage) | Loop a randomly chosen sequence of TrailImage from this list while this projectile is moving. |
-| TrailPalette | effect | String | PaletteReference (TrailUsePlayerPalette) | Palette used to render the trail sequence. |
+| TrailSequences | idle | Collection of String | SequenceReference | Loop a randomly chosen sequence of TrailImage from this list while this projectile is moving. |
+| TrailPalette | effect | String | PaletteReference | Palette used to render the trail sequence. |
 | TrailUsePlayerPalette | False | Boolean |  | Use the Player Palette to render the trail sequence. |
 | TrailInterval | 2 | Integer |  | Interval in ticks between spawning trail animation. |
 | TrailWhenDeactivated | False | Boolean |  | Should trail animation be spawned when the propulsion is not activated. |
@@ -231,8 +231,8 @@ Listed below are a template for weapon definitions and the types it can use (war
 | HelixColor | FFFFFF80 | Color (RRGGBB[AA] notation) |  | Helix color in (A),R,G,B. |
 | HelixPlayerColor | False | Boolean |  | Draw helix in PlayerColor? Overrides RGB part of the HelixColor. (Still uses HelixColor's alpha information) |
 | HitAnim |  | String |  | Impact animation. |
-| HitAnimSequence | idle | String | SequenceReference (HitAnim) | Sequence of impact animation to use. |
-| HitAnimPalette | effect | String | PaletteReference (False) |  |
+| HitAnimSequence | idle | String | SequenceReference | Sequence of impact animation to use. |
+| HitAnimPalette | effect | String | PaletteReference |  |
 
 ## OpenRA.Mods.Common.Warheads
 
@@ -255,9 +255,9 @@ Listed below are a template for weapon definitions and the types it can use (war
 
 | Property | Default Value | Type | Attributes | Description |
 | -------- | ------------- | ---- | ---------- | ----------- |
-| Explosions |  | Collection of String | SequenceReference (Image) | List of explosion sequences that can be used. |
+| Explosions |  | Collection of String | SequenceReference | List of explosion sequences that can be used. |
 | Image | explosion | String |  | Image containing explosion effect sequence. |
-| ExplosionPalette | effect | String | PaletteReference (UsePlayerPalette) | Palette to use for explosion effect. |
+| ExplosionPalette | effect | String | PaletteReference | Palette to use for explosion effect. |
 | UsePlayerPalette | False | Boolean |  | Remap explosion effect to player color, if art supports it. |
 | ForceDisplayAtGroundLevel | False | Boolean |  | Display explosion effect at ground level, regardless of explosion altitude. |
 | ImpactSounds |  | Collection of String |  | List of sounds that can be played on impact. |
